@@ -41,4 +41,6 @@ No Information Leakage: Struktur data internal ArrayList<Character> characterLis
 
 - Nama: Jeremia Prannanta
 - NIM: 253303621201
-- Analisis Bagian D (Google Docs): tautan belum tersedia; tambahkan setelah dokumen dibuat.
+
+Analisis Bagian D (Google Docs):
+Link Google Docs ap3 :https://docs.google.com/document/d/1qGU5RlwQaTVVtpboHuErO8F_BBGyQt0gRy9y6BSE7oA/edit?usp=sharing
