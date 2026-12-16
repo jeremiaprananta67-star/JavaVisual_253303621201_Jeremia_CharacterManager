@@ -120,35 +120,51 @@ Berikut adalah analisis komparatif antara prediksi teoritis tata letak layout da
 3. Jendela Dikecilkan (Minimized / Vertikal Scrollbar Aktif):
    ![Jendela Dikecilkan](./Minimized.png)
 
-### AP19 — Form Input Karakter dan Validasi Data
+## TP14-AP19 Dokumentasi Form Input, Validasi Berlapis & Pengujian Interaktif
+# 1. Screenshot Hasil Pengujian Form GUI
+1. **Validasi Error Nama Kosong (Border Merah & Fokus Kembali):**
+   ![Error Nama Kosong](./Eror_Nama_kosong.png)
 
-AP19 mengembangkan aplikasi Character Manager dari GUI yang hanya menampilkan data menjadi aplikasi yang dapat menerima karakter baru melalui form. Perubahan ini membagi tanggung jawab antara Model dan View: Model menjaga aturan data, sedangkan View membaca input, memberi umpan balik, dan memperbarui tampilan.
+2. **Validasi Error Nama Duplikat (Pengecekan Keunikan via `isNameTaken()`):**
+   ![Error Nama Duplikat](./Eror_Nama_Duplikat.png)
 
-## 1.Validasi pada Model
+3. **Sukses Menambahkan Karakter Baru (Kartu Muncul & Statistik Ter-update):**
+   ![Sukses Tambah Karakter](./Tambah_karakter.png)
 
-Konstruktor utama `Character` memeriksa bahwa nama tidak null atau kosong, role sudah dipilih, dan level berada pada rentang 1–99. Input yang melanggar aturan akan menghasilkan `IllegalArgumentException`. Pemeriksaan ini menjaga data tetap valid meskipun karakter dibuat dari jalur selain form.
+---
 
-`CharacterManager.isNameTaken(String name)` memeriksa seluruh karakter untuk menemukan nama yang sama tanpa membedakan huruf besar dan kecil. Dengan demikian, nama seperti “Arjuna” dan “arjuna” dianggap duplikat.
+## 2. Mekanisme Mini-Challenge & Aturan Validasi Baru
+* **Mini-Challenge (Batasan Level `MAGE` Maksimal 60 — Lapisan Model):**
+  Aturan bahwa karakter bertipe `MAGE` tidak boleh memiliki level di atas 60 diletakkan sepenuhnya pada konstruktor dan `setLevel()` di kelas `Character`. Ketika kondisi dilanggar, Model melempar `IllegalArgumentException` yang langsung ditangkap oleh blok `try-catch` pada `CharacterFormPanel` untuk ditampilkan di label error tanpa perlu mengubah struktur kode form.
+* **Aturan Tambahan 1 — Larangan Kata Terlarang Sistem (`Admin`, `System`, `GM`) di Model (`Character.java`):**
+  *Alasan:* Aturan ini menjaga integritas data domain agar tidak ada karakter yang menyerupai identitas pengelola sistem, baik saat dibuat lewat antarmuka GUI maupun lewat kode backend.
+* **Aturan Tambahan 2 — Batas Maksimal Kapasitas Daftar 20 Karakter di Model (`CharacterManager.java`):**
+  *Alasan:* Pengelolaan batas ukuran koleksi (`characterList`) merupakan tanggung jawab langsung pengelola data (`CharacterManager`), sehingga pembatasan slot tetap konsisten dari mana pun method `addCharacter()` dipanggil.
 
-## 2.Form Tambah Karakter
+---
 
-`CharacterFormPanel` menjadi panel input di sisi kiri jendela. Form menyediakan kolom nama, pilihan role dari `CharacterType`, spinner level 1–99, tombol Simpan, serta label pesan. Sebelum data dikirim ke Model, nama dibersihkan dengan `trim()` dan divalidasi: nama wajib diisi, panjangnya 3–20 karakter, hanya berisi huruf dan spasi, serta belum digunakan.
+## 3. Tabel Pengujian Validasi (Bagian B) & Catatan Perbaikan
 
-Jika input tidak valid, form menampilkan pesan error dan menandai field terkait. Jika penyimpanan berhasil, form mengosongkan input, menampilkan pesan sukses, lalu menjalankan callback agar jendela memperbarui daftar karakter.
+| No | Input (Nama, Role, Level) | Hasil Diharapkan | Hasil Nyata | Lapisan yang Menangkap | Catatan Perbedaan & Tindakan Perbaikan |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | `""` (kosong), `WARRIOR`, `5` | Ditolak dengan pesan nama wajib diisi, border merah, fokus ke field nama | Muncul `⚠ Nama karakter wajib diisi!`, border merah, fokus kembali ke field nama | **View** (`CharacterFormPanel.validateName`) | Sesuai harapan. Tidak diperlukan perbaikan. |
+| 2 | `"Al"`, `ARCHER`, `10` | Ditolak karena panjang nama kurang dari 3 karakter | Muncul `⚠ Panjang nama harus antara 3 hingga 20 karakter!` | **View** (`CharacterFormPanel.validateName`) | Sesuai harapan. Tidak diperlukan perbaikan. |
+| 3 | `"Srikandi@99"`, `HEALER`, `12` | Ditolak karena mengandung simbol `@` | Muncul `⚠ Format nama hanya boleh berisi huruf, angka, spasi, atau underscore!` | **View** (`CharacterFormPanel.validateName`) | Sesuai harapan. Tidak diperlukan perbaikan. |
+| 4 | `"Arjuna"`, `WARRIOR`, `15` | Ditolak karena nama sudah terdaftar (cek *case-insensitive*) | Muncul `⚠ Nama 'Arjuna' sudah digunakan oleh karakter lain!` | **View** (`CharacterFormPanel` + `isNameTaken`) | Awalnya pengecekan memakai `equals()` yang sensitif huruf besar/kecil sehingga `"arjuna"` sempat lolos; diperbaiki dengan `equalsIgnoreCase()`. |
+| 5 | `"Gandalf"`, `MAGE`, `61` | Ditolak oleh Model karena MAGE maksimal level 60 | Muncul `⚠ Role MAGE tidak boleh memiliki level di atas 60!` | **Model** (`Character` Constructor) | Sesuai harapan. Pesan Model otomatis tampil di form tanpa mengubah `CharacterFormPanel`. |
+| 6 | `"Gandalf"`, `MAGE`, `60` | Diterima karena tepat di batas maksimal level MAGE (`60`) | Karakter tampil di daftar kartu, statistik ter-update, form ter-reset | **Lolos Validasi** (View & Model) | Sesuai harapan. Tidak diperlukan perbaikan. |
+| 7 | `"Admin"`, `WARRIOR`, `25` | Ditolak karena menggunakan nama cadangan sistem | Muncul `⚠ Nama 'Admin' dicadangkan oleh sistem!` | **Model** (`Character` Constructor) | Sesuai harapan. Tidak diperlukan perbaikan. |
+| 8 | `"  Srikandi  "`, `ARCHER`, `20` | Spasi di awal/akhir dipangkas (`trim()`), karakter diterima | Tersimpan sebagai `"Srikandi"` di daftar dan rata-rata level diperbarui | **Lolos Validasi** (View & Model) | Sesuai harapan. Tidak diperlukan perbaikan. |
+| 9 | `"Ksatria21"`, `WARRIOR`, `50` (saat list berisi 20 karakter) | Ditolak karena kapasitas daftar penuh (maksimal 20) | Muncul `⚠ Kapasitas daftar penuh! Maksimal 20 karakter.` | **Model** (`CharacterManager.addCharacter`) | Sesuai harapan. Tidak diperlukan perbaikan. |
+| 10 | `"Budi"`, `MAGE`, `150` (diketik manual pada `JSpinner`) | Ditolak karena level di luar rentang `1–99` | Muncul `⚠ Level tidak valid! Masukkan angka bulat 1–99.` | **View** (`JSpinner.commitEdit`) | Sebelumnya nilai ketikan manual pada spinner tidak terbaca; diperbaiki dengan memanggil `spnLevel.commitEdit()` sebelum mengambil nilai. |
 
-Warna pesan diletakkan di palet tema `AppThema`: `ERROR` memakai `#ff7675` dan `SUCCESS` memakai `#55efc4`. Warna terang tersebut membantu pesan tetap terbaca pada latar gelap.
+---
 
-## 3.Pembaruan Daftar di MainWindow
+## 4. Analisis Kompromi Arsitektur Sementara (MVC)
+Pada tahap pengembangan ini, penanganan aksi tombol pada `CharacterFormPanel` masih menggunakan `ActionListener` minimal berbasis lambda yang langsung memanggil `manager.addCharacter()` serta callback `Runnable` untuk memicu `refreshList()` di `MainWindow`. Pendekatan ini merupakan kompromi sementara agar integrasi antara form input dan pembaruan tampilan dapat berjalan ringkas tanpa menambah lapisan kelas Controller terpisah. Meskipun secara fungsional efektif, pemanggilan `CharacterManager` secara langsung dari dalam komponen View membuat `CharacterFormPanel` memiliki ketergantungan (*coupling*) terhadap struktur Model. Pada tahap pengembangan berikutnya, logika alur penambahan dan pembaruan daftar ini idealnya dipindahkan ke kelas Controller khusus agar pemisahan tanggung jawab (*Separation of Concerns*) dalam pola MVC benar-benar murni.
 
-`MainWindow` menerima `CharacterManager`, bukan salinan daftar karakter, sehingga dapat menampilkan data terbaru. Method `refreshList()` menghapus kartu lama, membangun ulang kartu berdasarkan `manager.getAllCharacters()`, lalu memanggil `revalidate()` dan `repaint()` agar perubahan langsung terlihat tanpa perlu mengubah ukuran jendela. Jumlah karakter pada header dan status bar turut diperbarui.
-
-`Main.java` menginisialisasi delapan karakter contoh dan menyerahkan objek manager ke `MainWindow`. Tangkapan layar aplikasi menunjukkan form, daftar karakter, jumlah karakter, serta legenda role dalam satu jendela.
-
-## Screenshot Output (sebelum vs sesudah)
+## Screenshot Output Terminal ap19
 ### Sebelum
-![Screenshot AP19 sebelum perubahan](./Bukti_Ap_19sebelum.png)
-
-### Sesudah
 ![Screenshot AP19 sesudah perubahan](./Bukti_Ap_19sesudah.png)
 
 ## Identitas Mahasiswa
