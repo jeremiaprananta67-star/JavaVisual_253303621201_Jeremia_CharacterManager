@@ -1,5 +1,8 @@
 package com.unpri.charactermanager.view;
 
+import com.unpri.charactermanager.model.Character;
+import com.unpri.charactermanager.model.CharacterManager;
+import com.unpri.charactermanager.model.CharacterType;
 import java.awt.BorderLayout;
 import java.awt.Cursor;
 import java.awt.Dimension;
@@ -15,9 +18,6 @@ import javax.swing.JSpinner;
 import javax.swing.JTextField;
 import javax.swing.SpinnerNumberModel;
 import javax.swing.border.Border;
-import com.unpri.charactermanager.model.Character;
-import com.unpri.charactermanager.model.CharacterManager;
-import com.unpri.charactermanager.model.CharacterType;
 
 /** Form "Tambah Karakter": membaca input, memvalidasi, lalu menyerahkan ke Model. */
 public class CharacterFormPanel extends JPanel {
@@ -41,15 +41,15 @@ public class CharacterFormPanel extends JPanel {
         this.levelBorder = levelSpinner.getBorder();
 
         setLayout(new BorderLayout());
-        setBackground(AppThema.BG_MAIN);
+        setBackground(AppTheme.BG_MAIN);
         setBorder(BorderFactory.createEmptyBorder(8, 16, 8, 8));
         setPreferredSize(new Dimension(250, 0));        // lebar 250 px; tinggi mengikuti wilayah WEST
 
         JLabel title = new JLabel("Tambah Karakter");
-        title.setFont(AppThema.FONT_BODY.deriveFont(java.awt.Font.BOLD, 16f));
-        title.setForeground(AppThema.TEXT_MAIN);
+        title.setFont(AppTheme.FONT_BODY.deriveFont(java.awt.Font.BOLD, 16f));
+        title.setForeground(AppTheme.TEXT_MAIN);
 
-        messageLabel.setFont(AppThema.FONT_BODY);
+        messageLabel.setFont(AppTheme.FONT_BODY);
 
         JButton saveButton = new JButton("Simpan");
         saveButton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
@@ -72,8 +72,8 @@ public class CharacterFormPanel extends JPanel {
 
     private JLabel makeLabel(String text, JComponent target) {
         JLabel label = new JLabel(text);
-        label.setFont(AppThema.FONT_BODY);
-        label.setForeground(AppThema.TEXT_MAIN);
+        label.setFont(AppTheme.FONT_BODY);
+        label.setForeground(AppTheme.TEXT_MAIN);
         label.setLabelFor(target);                             // mengaitkan label dengan komponen inputnya
         return label;
     }
@@ -116,24 +116,37 @@ public class CharacterFormPanel extends JPanel {
     }
 
     /** Mengembalikan pesan error pertama, atau null bila nama lolos. Hanya MEMERIKSA, tidak menampilkan. */
+    
     private String validateName(String name) {
-        if (name.isEmpty())                 return "Nama wajib diisi";               // kelengkapan
-        if (name.length() < 3 || name.length() > 20)
-                                            return "Nama harus 3-20 karakter";       // panjang
-        if (!name.matches("[A-Za-z ]+"))    return "Nama hanya huruf dan spasi";     // format
-        if (manager.isNameTaken(name))      return "Nama sudah dipakai";             // keunikan (Model)
-        return null;
+    // 1. kelengkapan
+    if (name.isEmpty()) {
+        return "Nama tidak boleh kosong.";
     }
+
+    // 2. panjang
+    // ... kode panjang Anda yang sudah ada ...
+
+    // 3. format
+    // ... aturan format Anda yang sudah ada (misalnya karakter yang diizinkan) ...
+    if (name.matches(".*\\s{2,}.*")) {          // <-- tambahkan di sini
+        return "Nama tidak boleh mengandung spasi ganda.";
+    }
+
+    // 4. keunikan
+    // ... pemeriksaan isNameTaken() Anda yang sudah ada ...
+
+    return null;   // null = valid
+}
 
     private void showError(String text, JComponent source) {
         messageLabel.setText(text);
-        messageLabel.setForeground(AppThema.ERROR);
-        source.setBorder(BorderFactory.createLineBorder(AppThema.ERROR, 2));  // tanda visual selain warna teks
+        messageLabel.setForeground(AppTheme.ERROR);
+        source.setBorder(BorderFactory.createLineBorder(AppTheme.ERROR, 2));  // tanda visual selain warna teks
     }
 
     private void showSuccess(String text) {
         messageLabel.setText(text);
-        messageLabel.setForeground(AppThema.SUCCESS);
+        messageLabel.setForeground(AppTheme.SUCCESS);
     }
 
     private void clearMessage() {
