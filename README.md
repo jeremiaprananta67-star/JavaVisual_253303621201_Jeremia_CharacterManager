@@ -151,15 +151,14 @@ Berikut adalah analisis komparatif antara prediksi teoritis tata letak layout da
    ![Jendela Dikecilkan](Ukuran_Perubahan.png)
 
 ## Wireframe MainWindow v0.5
-
 +------------------------------------------------------------------+
 | JPanel header — BorderLayout.NORTH                               |
 |   JLabel judul                                                   |
-|   JPanel statistik — GridLayout(2, 2)                            |
+|   JPanel statistik — GridLayout(2, 2)                             |
 +-----------------------------------------------+------------------+
 | JScrollPane — BorderLayout.CENTER             | JPanel legenda   |
 |   JPanel kartu karakter                       | BorderLayout.EAST|
-|   GridLayout(0, 1)                            | BoxLayout Y_AXIS |
+|   GridLayout(0, 1)                             | BoxLayout Y_AXIS|
 |                                               |                  |
 +-----------------------------------------------+------------------+
 | JPanel status — BorderLayout.SOUTH                               |
@@ -184,9 +183,6 @@ Screenshot jendela dilebarkan dan jendela dikecilkan hingga scrollbar tampak: **
 | Dikecilkan hingga scrollbar tampak | Scrollbar vertikal terlihat pada daftar; legenda dan bar status tetap di wilayah masing-masing. | Scrollbar tampak pada screenshot yang ada, tetapi perilaku khusus setelah jendela dikecilkan belum diverifikasi. |
 
 Praktik TP12 menyempurnakan `MainWindow` v0.5 dengan menampilkan pesan status di sisi kiri bar bawah dan label versi di sisi kanan. Keduanya ditempatkan menggunakan `BorderLayout`, sehingga ketika jendela dilebarkan, label tetap berada di ujung masing-masing dan ruang tambahan mengisi bagian tengah. Nilai versi diambil dari satu konstanta `APP_VERSION` yang digunakan bersama oleh judul jendela dan label versi agar keduanya tidak berbeda. Bar status memakai `FONT_MONO` dan `TEXT_MUTED` agar tampil konsisten dengan tema aplikasi.
-
-Panel statistik baru ditempatkan di bawah baris judul dan menggunakan `GridLayout(2, 2)` untuk menampilkan total karakter, rata-rata level, level tertinggi, dan jumlah variasi role dalam empat sel seragam. `GridLayout` dipilih karena setiap metrik mendapat ruang konsisten sehingga mudah dipindai. `FlowLayout` ditolak untuk panel ini karena ukuran dan pembungkusan komponennya mengikuti teks, sehingga ringkasan tidak tersusun sebagai kisi yang tetap. Daftar pengujian di `Main.java` memuat delapan karakter dengan variasi role dan level agar scrollbar serta statistik dapat diamati.
-
 
 ### Google Docs Bagian D
 Analisis Bagian D TP12 tersedia di [JavaVisual_Tp12_253303621201_Jeremia Prananta Ginting](https://docs.google.com/document/d/1SfIMGmkid2Spuj5xicZQ5YpW4DVkPNjFD8bjE1vVObg/edit?usp=sharing).
