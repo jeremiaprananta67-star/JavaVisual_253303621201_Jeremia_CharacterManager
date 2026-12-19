@@ -108,93 +108,8 @@ Sebelum dan sesudah perubahan dari Tp8 menjadi Tp10
 ## Analisis Bagian D
 Dokumen [JavaVisual_Tp10_253303621201_Jeremia Prananta Ginting](https://docs.google.com/document/d/1522bXuf7yOsX-QCsWwyEu4iOyNAfk8nZphUZzhaPkmo/edit?usp=sharing) memuat analisis lebih dari 500 kata tentang pola JavaBeans, JLabel opaque, ukuran dan layout Swing, pemisahan warna menurut MVC, serta logical font dan `deriveFont
 
-# TP12 — Dokumentasi Pembaruan GUI, Manajemen Tema & Pengembangan Antarmuka Grafis Terstruktur (v0.5)
-## Analisis Pemilihan Layout Antarmuka (v0.5)
-
-### 1. Mengapa GridLayout (2x2) Dipilih untuk Panel Statistik?
-* **Alasan Desain:** Panel statistik menyajikan 4 metrik ringkas informasi metadata aplikasi. `GridLayout(2, 2)` dipilih karena memaksa setiap grid component memiliki ukuran kotak yang seragam secara simetris, menghasilkan visual baris-kolom yang sangat rapi untuk widget data ringkas. Ketika aplikasi dilebarkan secara horizontal, grid akan meregang merata mengikuti dinamika ukuran jendela tanpa merusak struktur baris.
-
-### 2. Mengapa Absolute Layout (setLayout(null)) Ditolak Keras?
-* **Alasan Penolakan:** Absolute Layout mengharuskan penentuan koordinat piksel secara kaku via `setBounds()`. Desain ini ditolak karena **tidak responsif**. Ketika pengguna melakukan aksi memperbesar atau memperkecil jendela, komponen di dalam Absolute Layout akan tetap membeku di ukuran asalnya, memicu teks terpotong, atau menyisakan area kosong yang mati (*dead space*). Hal ini melanggar standardisasi *multi-platform GUI architecture*.
-
-### 3. Mengapa FlowLayout Ditolak untuk Penempatan Kartu/Statistik?
-* **Alasan Penolakan:** `FlowLayout` menyusun komponen secara menyamping (horizontal) dan otomatis turun ke bawah seperti baris teks mengetik jika ruang habis. Layout ini ditolak untuk panel daftar utama dan panel statistik karena tidak menjamin keseragaman lebar elemen. Jika dipakai pada daftar karakter, orientasi susunannya akan berantakan ke samping kanan alih-alih berbaris vertikal ke bawah yang konsisten sebagai "Daftar Kartu".
-
-### 4. Struktur Panel Bersarang (Nested Panel Architecture)
-Aplikasi ini dibangun menggunakan arsitektur panel bersarang (*nested panels*) yang tersusun secara hierarkis di dalam kontainer utama `JFrame` yang ber-layout `BorderLayout`. Pada bagian atas (`NORTH`), terdapat sebuah kontainer panel utama yang membungkus dua panel vertikal sekaligus, yaitu komponen judul label di sisi atas dan panel ringkasan statistik ber-layout `GridLayout` di sisi bawahnya. Area tengah (`CENTER`) diisi oleh `JScrollPane` yang mengisolasi komponen `cardPanel` ber-layout `GridLayout(0, 1)`, sehingga aliran komponen kartu karakter tersusun vertikal terpisah dari manajemen layout luar. Terakhir, bagian samping (`EAST`) dan bawah (`SOUTH`) masing-masing diisi oleh panel legenda (`BoxLayout`) dan status bar (`BorderLayout`) sebagai komponen independen yang berdiri sendiri.
-
-### 5. Alasan Pemilihan Panel Tambahan & Layout yang Ditolak
-
-*   **Panel Tambahan (Stats Panel dengan `GridLayout 2x2`):** Panel statistik ini dipilih untuk mengelompokkan metrik ringkas aplikasi (jumlah karakter, rata-rata level, status, dan karakter terkuat) ke dalam posisi grid yang simetris dan presisi. `GridLayout` menjamin setiap kotak ringkasan memiliki ukuran lebar dan tinggi yang seragam secara proporsional saat diletakkan di bawah header.
-*   **Alasan Penolakan Absolute Layout (`setLayout(null)`):** Layout absolut ditolak karena sifatnya yang kaku dan tidak responsif. Jika menggunakan koordinat piksel tetap (`setBounds`), komponen tidak akan bisa menyesuaikan diri saat jendela aplikasi di-resize oleh pengguna di Windows, yang mengakibatkan teks terpotong atau menyisakan ruang kosong mati (*dead space*).
-*   **Alasan Penolakan FlowLayout:** `FlowLayout` ditolak untuk panel statistik maupun panel daftar karakter karena sifat alirannya yang menyamping. Jika ruang horizontal menyempit, komponen akan bergeser ke bawah secara tidak beraturan, merusak visual baris-kolom statistik serta mematahkan orientasi vertikal kartu karakter yang seharusnya konsisten berbaris ke bawah.
-
-### 6. Tabel Pengamatan Resize Jendela
-
-Berikut adalah analisis komparatif antara prediksi teoritis tata letak layout dan hasil aktual saat jendela aplikasi dimanipulasi ukurannya pada sistem operasi Windows:
-
-| Komponen Wilayah | Prediksi Perilaku Layout (Saat Jendela Diresize) | Hasil Aktual Pengamatan Lapangan | Kesesuaian (Sesuai / Tidak) |
-| :--- | :--- | :--- | :--- |
-| **NORTH** (Header & Stats) | Lebar panel akan melebar penuh mengikuti horizontal jendela, tetapi tinggi panel akan tetap konstan sesuai isi komponen internalnya. | Panel statistik meregang mulus ke kanan secara horizontal. Kotak grid 2x2 mempertahankan proporsi tingginya tanpa merusak teks judul di atasnya. | Sesuai |
-| **CENTER** (Cards List) | Mengisi sisa ruang kosong utama. Saat ditarik melebar, kartu memanjang ke kanan. Saat dikecilkan secara vertikal melewati batas tinggi pref, `JScrollPane` memunculkan scrollbar. | Kartu ber-GridLayout melebar secara horizontal mengisi ruang tengah. Saat tinggi jendela diperkecil, batang penggulung (*vertical scrollbar*) otomatis muncul di sisi kanan. | Sesuai |
-| **EAST** (Legenda Role) | Tinggi panel akan memanjang mengikuti tinggi jendela. Lebar panel akan tetap statis mengikuti ukuran komponen terlebar di dalam `BoxLayout`. | Komponen label role tetap berada di tengah (`CENTER_ALIGNMENT`). `Box.createVerticalGlue()` sukses mendorong sisa ruang kosong ke bawah, menjaga susunan tetap rapi. | Sesuai |
-| **SOUTH** (Status Bar) | Tetap mengunci posisi di bagian terbawah jendela. Teks sistem akan merapat ke kiri (`WEST`) dan teks versi `"v0.5"` akan merapat penuh ke sudut kanan (`EAST`). | Panel status bar tetap berada di dasar frame. Teks info dan versi terpisah secara otomatis ke ujung kiri dan kanan berkat sifat pembagian wilayah `BorderLayout`. | Sesuai |
-
-## Screenshot Output Terminal ap16
-1. Ukuran Awal (Default Window Size):
-   ![Ukuran Awal](Ukuran_Perubahan.png)
-
-2. Jendela Dilebarkan (Maximized / Resized Large):
-   ![Jendela Dilebarkan](Ukuran_Diperbesar.png)
-
-3. Jendela Dikecilkan (Minimized / Vertikal Scrollbar Aktif):
-   ![Jendela Dikecilkan](Ukuran_Perubahan.png)
-
-## Wireframe MainWindow v0.5
-
-+------------------------------------------------------------------+
-| JPanel header — BorderLayout.NORTH                               |
-|   JLabel judul                                                   |
-|   JPanel statistik — GridLayout(2, 2)                            |
-+-----------------------------------------------+------------------+
-| JScrollPane — BorderLayout.CENTER             | JPanel legenda   |
-|   JPanel kartu karakter                       | BorderLayout.EAST|
-|   GridLayout(0, 1)                            | BoxLayout Y_AXIS |
-|                                               |                  |
-+-----------------------------------------------+------------------+
-| JPanel status — BorderLayout.SOUTH                               |
-|   BorderLayout: status kiri, versi kanan                         |
-+------------------------------------------------------------------+
-
-
-Panel utama menggunakan `BorderLayout`: header berada di utara, daftar kartu yang dapat digulir di tengah, legenda role di timur, dan status di selatan. Daftar karakter memakai `GridLayout(0, 1)` agar kartu tersusun satu kolom; legenda memakai `BoxLayout` pada sumbu Y agar chip role tersusun vertikal. Bar status memakai `BorderLayout`, dengan informasi status di kiri dan versi di kanan. Saat jendela dilebarkan, kedua label tetap menempel di sisi masing-masing dan ruang tambahan berada di antara keduanya; konstanta versi yang sama juga dipakai pada judul jendela.
-
-Diagram wireframe di atas menunjukkan header dengan ringkasan statistik, daftar kartu yang dapat digulir, legenda role, dan bar status. Struktur panel bersarang terdiri atas `headerArea` yang menampung baris judul dan panel statistik; panel statistik membagi empat metrik dalam `GridLayout(2, 2)`. Area daftar membungkus panel kartu di dalam `holder` lalu `JScrollPane`, sedangkan legenda memakai `BoxLayout` vertikal. Panel luar menggunakan `BorderLayout` agar header, daftar, legenda, dan status menempati wilayah yang terpisah.
-
-Praktik TP12 menyempurnakan `MainWindow` v0.5 dengan menampilkan pesan status di sisi kiri bar bawah dan label versi di sisi kanan. Keduanya ditempatkan menggunakan `BorderLayout`, sehingga ketika jendela dilebarkan, label tetap berada di ujung masing-masing dan ruang tambahan mengisi bagian tengah. Nilai versi diambil dari satu konstanta `APP_VERSION` yang digunakan bersama oleh judul jendela dan label versi agar keduanya tidak berbeda. Bar status memakai `FONT_MONO` dan `TEXT_MUTED` agar tampil konsisten dengan tema aplikasi.
-
-Panel statistik baru ditempatkan di bawah baris judul dan menggunakan `GridLayout(2, 2)` untuk menampilkan total karakter, rata-rata level, level tertinggi, dan jumlah variasi role dalam empat sel seragam. `GridLayout` dipilih karena setiap metrik mendapat ruang konsisten sehingga mudah dipindai. `FlowLayout` ditolak untuk panel ini karena ukuran dan pembungkusan komponennya mengikuti teks, sehingga ringkasan tidak tersusun sebagai kisi yang tetap. Daftar pengujian di `Main.java` memuat delapan karakter dengan variasi role dan level agar scrollbar serta statistik dapat diamati.
-
-Screenshot jendela dilebarkan dan jendela dikecilkan hingga scrollbar tampak: **belum tersedia**.
-
-| Ukuran jendela                     | Prediksi                                                                                        | Hasil pengamatan                                                                                                 |
-| ---------------------------------- | ----------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Ukuran awal (`pack()`)             | Status di kiri, `v0.5` di kanan; daftar delapan kartu dapat digulir.                            | Terlihat pada screenshot setelah panel statistik: versi di kanan, status di kiri, dan scrollbar ada.             |
-| Dilebarkan                         | Kedua label bar status tetap di ujung kiri dan kanan; ruang tambahan berada di antara keduanya. | Belum diamati; screenshot ukuran lebar belum tersedia.                                                           |
-| Dikecilkan hingga scrollbar tampak | Scrollbar vertikal terlihat pada daftar; legenda dan bar status tetap di wilayah masing-masing. | Scrollbar tampak pada screenshot yang ada, tetapi perilaku khusus setelah jendela dikecilkan belum diverifikasi. |
-
-Praktik TP12 menyempurnakan `MainWindow` v0.5 dengan menampilkan pesan status di sisi kiri bar bawah dan label versi di sisi kanan. Keduanya ditempatkan menggunakan `BorderLayout`, sehingga ketika jendela dilebarkan, label tetap berada di ujung masing-masing dan ruang tambahan mengisi bagian tengah. Nilai versi diambil dari satu konstanta `APP_VERSION` yang digunakan bersama oleh judul jendela dan label versi agar keduanya tidak berbeda. Bar status memakai `FONT_MONO` dan `TEXT_MUTED` agar tampil konsisten dengan tema aplikasi.
-
-Panel statistik baru ditempatkan di bawah baris judul dan menggunakan `GridLayout(2, 2)` untuk menampilkan total karakter, rata-rata level, level tertinggi, dan jumlah variasi role dalam empat sel seragam. `GridLayout` dipilih karena setiap metrik mendapat ruang konsisten sehingga mudah dipindai. `FlowLayout` ditolak untuk panel ini karena ukuran dan pembungkusan komponennya mengikuti teks, sehingga ringkasan tidak tersusun sebagai kisi yang tetap. Daftar pengujian di `Main.java` memuat delapan karakter dengan variasi role dan level agar scrollbar serta statistik dapat diamati.
-
-
-### Google Docs Bagian D
-Analisis Bagian D TP12 tersedia di [JavaVisual_Tp12_253303621201_Jeremia Prananta Ginting](https://docs.google.com/document/d/1SfIMGmkid2Spuj5xicZQ5YpW4DVkPNjFD8bjE1vVObg/edit?usp=sharing).
-
 ### Struktur Folder Project
 CharacterManager/
-├── screenshots/
-│ 
 ├── src/
 │   ├── Main.java
 │   └── com/
@@ -205,16 +120,18 @@ CharacterManager/
 │               │   ├── CharacterManager.java
 │               │   └── CharacterType.java
 │               └── view/
-│                   ├── AppTheme.java
-│                   └── MainWindow.java
-│ 
-├── Ukuran_Awal.png
-├── Ukuran_Diperbesar.png
-├── Ukuran_Perubahan.png
+│                   ├── MainWindow.java
+│                   └── CharacterType.java
+│
+├── Sebelum_Ditambah_Tp10.png
+├── Sebelum_Perubahan_Tp10.png
+├── Sesudah_Ditambah_Tp10.png
+├── Sesudah_Perubahan_Tp10.png
 └── README.md
+
 
 ## Identitas Mahasiswa
 
 Nama: Jeremia Prananta Ginting
 NIM : 253303621201
-Google Docs Bagian D : [JavaVisual_Tp12_253303621201_Jeremia Prananta Ginting](https://docs.google.com/document/d/1SfIMGmkid2Spuj5xicZQ5YpW4DVkPNjFD8bjE1vVObg/edit?usp=sharing).
+Google Docs Bagian D :[JavaVisual_Tp10_253303621201_Jeremia Prananta Ginting](https://docs.google.com/document/d/1522bXuf7yOsX-QCsWwyEu4iOyNAfk8nZphUZzhaPkmo/edit?usp=sharing) memuat analisis lebih dari 500 kata tentang pola JavaBeans, JLabel opaque, ukuran dan layout Swing, pemisahan warna menurut MVC, serta logical font dan `deriveFont
