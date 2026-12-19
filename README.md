@@ -10,6 +10,7 @@ Screenshot ini mendokumentasikan demo sebelumnya yang menampilkan hasil `isAlive
 Struktur Folder Project
 ### Struktur Folder Project
 
+### Struktur Folder Project
 CharacterManager/
 ├── src/
 │   ├── Main.java
