@@ -25,3 +25,4 @@ Nama: Jeremia Prananta Ginting
 NIM : 253303621201
 
 Link Google Docs ap3 :https://docs.google.com/document/d/1BTqJ9RCPWvQbOQzZFW2vn-N5xHQ_dl5sv6QIctsaCGk/edit?usp=sharing
+
