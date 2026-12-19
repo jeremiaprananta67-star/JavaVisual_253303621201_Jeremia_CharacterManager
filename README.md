@@ -20,7 +20,6 @@ CharacterManager/
 │                   ├── Character.java
 │                   └── CharacterType.java
 ├── Bukti_Tp3.png
-├── Bukti_tp_6.png
 └── README.md
 
 ## Identitas Mahasiswa
