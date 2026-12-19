@@ -6,10 +6,6 @@ Screenshot ini mendokumentasikan demo sebelumnya yang menampilkan hasil `isAlive
 
 ![Screenshot output terminal Character Manager](Bukti_Tp3.png)
 
-## Struktur Project
-Struktur Folder Project
-### Struktur Folder Project
-
 ### Struktur Folder Project
 CharacterManager/
 ├── src/
