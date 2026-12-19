@@ -1,117 +1,128 @@
 package com.unpri.charactermanager.model;
 
 import java.util.ArrayList;
+import java.util.Objects;
 
 /**
- * Mengelola koleksi Character: tambah, cari, hapus, dan statistik dasar.
- * Menerapkan Composition: CharacterManager "has-a" ArrayList<Character>.
+ * Mengelola koleksi karakter dan menyediakan operasi CRUD dasar.
  */
 public class CharacterManager {
 
-    private final ArrayList<Character> characterList;
-
-    public CharacterManager() {
-        this.characterList = new ArrayList<>();   // list kosong saat manager pertama dibuat
-    }
+    private final ArrayList<Character> characterList = new ArrayList<>();
 
     /**
-     * Menambahkan karakter baru ke dalam list.
-     * Menolak jika sudah ada karakter dengan nama yang sama (cek via equals()).
-     * @return true jika berhasil ditambahkan, false jika ditolak karena duplikat
+     * Menambahkan karakter jika belum ada karakter dengan nama yang sama.
+     *
+     * @param character karakter yang akan ditambahkan
+     * @return true jika berhasil ditambahkan, false jika namanya duplikat
+     * @throws NullPointerException jika character null
      */
     public boolean addCharacter(Character character) {
-        if (findByName(character.getName()) != null) {   // cek dulu apakah nama sudah ada
-            System.out.println("❌ Gagal: karakter dengan nama '" + character.getName() + "' sudah ada!");
+        Objects.requireNonNull(character, "Karakter tidak boleh null");
+        if (findByName(character.getName()) != null) {
+            System.out.println("Gagal: karakter dengan nama '" + character.getName() + "' sudah ada.");
             return false;
         }
+
         characterList.add(character);
-        System.out.println("✅ Karakter '" + character.getName() + "' berhasil ditambahkan.");
+        System.out.println("Karakter '" + character.getName() + "' berhasil ditambahkan.");
         return true;
     }
 
     /**
-     * Mencari karakter berdasarkan nama.
-     * @return object Character jika ditemukan, null jika tidak ada
+     * Mencari karakter berdasarkan nama secara case-sensitive.
+     *
+     * @param name nama yang dicari
+     * @return karakter yang cocok, atau null jika tidak ditemukan
      */
     public Character findByName(String name) {
-        for (Character c : characterList) {         // iterasi setiap elemen di list
-            if (c.getName().equals(name)) {          // bandingkan ISI nama, bukan ==
-                return c;                             // langsung kembalikan referensi yang ditemukan
+        for (Character character : characterList) {
+            if (Objects.equals(character.getName(), name)) {
+                return character;
             }
         }
-        return null;                                  // tidak ditemukan setelah seluruh list diperiksa
+        return null;
     }
 
     /**
-     * Menghapus karakter dari list berdasarkan nama.
-     * @return true jika berhasil dihapus, false jika tidak ditemukan
+     * Menghapus karakter berdasarkan nama.
+     *
+     * @param name nama karakter yang akan dihapus
+     * @return true jika karakter ditemukan dan dihapus, false jika tidak ditemukan
      */
     public boolean removeCharacter(String name) {
         Character target = findByName(name);
         if (target == null) {
-            System.out.println("❌ Gagal hapus: karakter '" + name + "' tidak ditemukan.");
             return false;
         }
-        characterList.remove(target);                 // ArrayList.remove(Object) memakai equals() di balik layar
-        System.out.println("🗑️ Karakter '" + name + "' berhasil dihapus.");
-        return true;
+        return characterList.remove(target);
     }
 
+    /**
+     * Mengembalikan jumlah karakter yang tersimpan.
+     *
+     * @return jumlah karakter
+     */
     public int getTotalCharacters() {
         return characterList.size();
     }
 
     /**
-     * Mengembalikan SALINAN list, bukan referensi asli —
-     * agar pemanggil tidak bisa mengubah data internal manager secara langsung.
+     * Menghitung rata-rata level karakter yang dikelola.
+     *
+     * @return rata-rata level, atau 0 jika belum ada karakter
      */
-    public ArrayList<Character> getAllCharacters() {
-        return new ArrayList<>(characterList);        // defensive copy — lihat Halaman 7 untuk eksperimen
-    }
-
-    // ===== TUGAS 1: Menghitung rata-rata level =====
     public double getAverageLevel() {
         if (characterList.isEmpty()) {
-            return 0; // Menghindari ArithmeticException (pembagian dengan nol)
+            return 0;
         }
-        
-        double totalLevel = 0;
-        for (Character c : characterList) {
-            totalLevel += c.getLevel();
+
+        int totalLevel = 0;
+        for (Character character : characterList) {
+            totalLevel += character.getLevel();
         }
-        
-        return totalLevel / characterList.size();
+        return (double) totalLevel / characterList.size();
     }
 
-    // ===== TUGAS 2: Mencari karakter berdasarkan tipe =====
-    public ArrayList<Character> findByType(CharacterType type) {
-        ArrayList<Character> hasilFilter = new ArrayList<>();
-        for (Character c : characterList) {
-            if (c.getType() == type) { // Menggunakan == karena CharacterType adalah Enum
-                hasilFilter.add(c);
-            }
-        }
-        return hasilFilter;
-    }
-    
     /**
-     * Mencari dan mengembalikan karakter dengan daya serang (attack power) tertinggi.
-     * Jika terdapat lebih dari satu karakter dengan nilai attack power tertinggi yang sama,
-     * method akan mengembalikan karakter yang pertama kali ditemukan di dalam list.
+     * Mengembalikan karakter yang memiliki tipe tertentu.
      *
-     * @return object Character dengan attackPower terbesar, atau null jika tidak ada karakter di dalam list.
+     * @param type tipe karakter yang dicari
+     * @return list baru berisi semua karakter dengan tipe tersebut
      */
-    public Character findStrongest() {
-        if (characterList.isEmpty()) {
-            return null; // Mengantisipasi list kosong agar tidak error
-        }
-
-        Character strongest = characterList.get(0);
-        for (Character c : characterList) {
-            if (c.getAttackPower() > strongest.getAttackPower()) {
-                strongest = c; // Update jika ditemukan karakter yang lebih kuat
+    public ArrayList<Character> findByType(CharacterType type) {
+        ArrayList<Character> matchingCharacters = new ArrayList<>();
+        for (Character character : characterList) {
+            if (character.getType() == type) {
+                matchingCharacters.add(character);
             }
         }
-        return strongest;
+        return matchingCharacters;
     }
-}   // kurung kurawal penutup class CharacterManager
+
+    /**
+     * Menghitung karakter dengan tipe tertentu tanpa mengekspos list internal.
+     *
+     * @param type tipe karakter yang dihitung
+     * @return jumlah karakter dengan tipe tersebut
+     */
+    public int countByType(CharacterType type) {
+        int count = 0;
+        for (Character character : characterList) {
+            if (character.getType() == type) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    /**
+     * Mengembalikan salinan list agar pemanggil tidak dapat mengubah struktur
+     * koleksi internal secara langsung.
+     *
+     * @return salinan list karakter
+     */
+    public ArrayList<Character> getAllCharacters() {
+        return new ArrayList<>(characterList);
+    }
+}

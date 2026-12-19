@@ -1,5 +1,7 @@
 package com.unpri.charactermanager.model;
 
+import java.util.Objects;
+
 /**
  * Merepresentasikan satu karakter dalam aplikasi Character Manager.
  * Menerapkan prinsip Encapsulation: semua atribut private,
@@ -9,12 +11,12 @@ public class Character {
 
     // ===== ATRIBUT (private — tidak bisa diakses langsung dari luar class) =====
     private int id;
-    private final String name;
-    private final CharacterType type;
+    private String name;
+    private CharacterType type;
     private int level;
     private int hitPoints;
     private int attackPower;
-    private int mana; // TUGAS 1: Atribut private baru bertipe int
+    private int mana;
 
     // ===== CONSTRUCTOR 1: untuk membuat karakter BARU =====
     // Dipakai saat user membuat karakter dari form (belum punya id dari database)
@@ -24,7 +26,6 @@ public class Character {
         this.level = level;
         this.hitPoints = calculateBaseHP();      // HP dihitung otomatis dari level
         this.attackPower = calculateBaseAttack(); // Attack dihitung otomatis dari level
-        this.mana = 0;                           // Nilai awal default untuk mana
     }
 
     // ===== CONSTRUCTOR 2: untuk MEMUAT karakter dari database =====
@@ -36,7 +37,6 @@ public class Character {
         this.level = level;
         this.hitPoints = hitPoints;
         this.attackPower = attackPower;
-        this.mana = 0;                           // Nilai awal default untuk mana
     }
 
     // ===== HELPER PRIVATE: hanya dipakai internal class ini =====
@@ -55,10 +55,10 @@ public class Character {
     public int getLevel() { return level; }
     public int getHitPoints() { return hitPoints; }
     public int getAttackPower() { return attackPower; }
-    
-    // TUGAS 2: Getter untuk mana
-    public int getMana() { 
-        return mana; 
+    public int getMana() { return mana; }
+
+    public boolean isAlive() {
+        return hitPoints > 0;
     }
 
     // ===== SETTER: cara AMAN mengubah atribut, dengan VALIDASI =====
@@ -66,13 +66,27 @@ public class Character {
         this.id = id;
     }
 
-    // TUGAS 2: Setter untuk mana dengan validasi tidak boleh negatif
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setType(CharacterType type) {
+        this.type = type;
+    }
+
+    public void setHitPoints(int hitPoints) {
+        this.hitPoints = hitPoints;
+    }
+
+    public void setAttackPower(int attackPower) {
+        this.attackPower = attackPower;
+    }
+
     public void setMana(int mana) {
         if (mana < 0) {
-            System.out.println("Error: Mana tidak boleh negatif!");
-        } else {
-            this.mana = mana;
+            throw new IllegalArgumentException("Mana tidak boleh negatif");
         }
+        this.mana = mana;
     }
 
     public void setLevel(int level) {
@@ -84,12 +98,7 @@ public class Character {
         this.attackPower = calculateBaseAttack();
     }
 
-    // TUGAS 3: Method isAlive() mengembalikan true jika hitPoints > 0
-    public boolean isAlive() {
-        return this.hitPoints > 0;
-    }
-
-    // ===== toString(): TUGAS 4: Ditambahkan atribut mana ke dalam teks =====
+    // ===== toString(): representasi teks object, berguna untuk debugging =====
     @Override
     public String toString() {
         return "Character{id=" + id +
@@ -98,22 +107,23 @@ public class Character {
                ", level=" + level +
                ", hp=" + hitPoints +
                ", atk=" + attackPower +
-               ", mana=" + mana + '}'; // Ditambahkan di sini
+               ", mana=" + mana + '}';
     }
 
-    // ===== equals(): membandingkan ISI DATA, bukan alamat memori =====
-    // Dua Character dianggap "sama" jika NAMA-nya identik (case-sensitive)
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) return true;                    // optimasi: jika memang object yang sama persis
-        if (!(obj instanceof Character)) return false;    // jika bukan Character, pasti tidak sama
-        Character other = (Character) obj;                // casting aman karena sudah dicek instanceof
-        return this.name.equals(other.name);               // bandingkan isi atribut name (String punya equals sendiri)
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof Character)) {
+            return false;
+        }
+        Character other = (Character) obj;
+        return Objects.equals(name, other.name);
     }
 
     @Override
     public int hashCode() {
-        return name.hashCode();
+        return Objects.hash(name);
     }
-
-}   // kurung kurawal penutup CLASS Character
+}
