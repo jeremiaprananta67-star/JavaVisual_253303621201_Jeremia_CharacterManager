@@ -8,18 +8,19 @@ Screenshot ini mendokumentasikan demo sebelumnya yang menampilkan hasil `isAlive
 
 ## Struktur Project
 Struktur Folder Project
+### Struktur Folder Project
 
-CharacterMaager_/
+CharacterManager/
 ├── src/
 │   ├── Main.java
 │   └── com/
 │       └── unpri/
 │           └── charactermanager/
 │               └── model/
-│                  ├── Character.java
-│                  └── CharacterType.java
-│
+│                   ├── Character.java
+│                   └── CharacterType.java
 ├── Bukti_Tp3.png
+├── Bukti_tp_6.png
 └── README.md
 
 ## Identitas Mahasiswa
