@@ -15,10 +15,6 @@ Dalam pengembangan sebuah game atau sistem RPG, mengetahui entitas atau karakter
 Defensive Design: Method mengembalikan satu objek Character tunggal atau nilai null apabila sistem belum memiliki data karakter sama sekali.
 No Information Leakage: Struktur data internal ArrayList<Character> characterList milik CharacterManager tetap terkunci rapat di dalam class (private). Akses luar murni hanya mendapatkan hasil kalkulasi/pencarian objek spesifik tanpa diberi celah untuk memodifikasi atau menambah isi list secara ilegal.
 
-## TP5 — Fitur dan Bukti
-
-TP5 menambahkan pengelolaan koleksi karakter dan analitik:
-
 - `Character.equals()` membandingkan nama secara case-sensitive; `hashCode()` mengikuti atribut nama.
 - `CharacterManager` menyediakan tambah, cari, hapus, hitung total, dan `getAllCharacters()` yang mengembalikan defensive copy.
 - `Main` menguji penolakan nama duplikat, CRUD dasar, rata-rata level (termasuk manager kosong), pencarian berdasarkan tipe, dan eksperimen reference/list salinan.
@@ -187,8 +183,8 @@ Praktik TP12 menyempurnakan `MainWindow` v0.5 dengan menampilkan pesan status di
 ### Google Docs Bagian D
 Analisis Bagian D TP12 tersedia di [JavaVisual_Tp12_253303621201_Jeremia Prananta Ginting](https://docs.google.com/document/d/1SfIMGmkid2Spuj5xicZQ5YpW4DVkPNjFD8bjE1vVObg/edit?usp=sharing).
 
-## TP14-AP19 Dokumentasi Form Input, Validasi Berlapis & Pengujian Interaktif
-# 1. Screenshot Hasil Pengujian Form GUI
+# TP14 - Dokumentasi Form Input, Validasi Berlapis & Pengujian Interaktif
+### 1. Screenshot Hasil Pengujian Form GUI
 1. **Validasi Error Nama Kosong (Border Merah & Fokus Kembali):**
    ![Error Nama Kosong](./Eror_Nama_kosong.png)
 
@@ -230,15 +226,9 @@ Analisis Bagian D TP12 tersedia di [JavaVisual_Tp12_253303621201_Jeremia Pranant
 ## 4. Analisis Kompromi Arsitektur Sementara (MVC)
 Pada tahap pengembangan ini, penanganan aksi tombol pada `CharacterFormPanel` masih menggunakan `ActionListener` minimal berbasis lambda yang langsung memanggil `manager.addCharacter()` serta callback `Runnable` untuk memicu `refreshList()` di `MainWindow`. Pendekatan ini merupakan kompromi sementara agar integrasi antara form input dan pembaruan tampilan dapat berjalan ringkas tanpa menambah lapisan kelas Controller terpisah. Meskipun secara fungsional efektif, pemanggilan `CharacterManager` secara langsung dari dalam komponen View membuat `CharacterFormPanel` memiliki ketergantungan (*coupling*) terhadap struktur Model. Pada tahap pengembangan berikutnya, logika alur penambahan dan pembaruan daftar ini idealnya dipindahkan ke kelas Controller khusus agar pemisahan tanggung jawab (*Separation of Concerns*) dalam pola MVC benar-benar murni.
 
-## Screenshot Output Terminal ap19
-### Sebelum
-![Screenshot AP19 sesudah perubahan](./Bukti_Ap_19sesudah.png)
-
-
-### Struktur Folder Project
-CharacterManager/
+## Struktur Folder
+CharacterMaager_/
 ├── screenshots/
-│ 
 ├── src/
 │   ├── Main.java
 │   └── com/
@@ -250,15 +240,13 @@ CharacterManager/
 │               │   └── CharacterType.java
 │               └── view/
 │                   ├── AppTheme.java
+│                   ├── CharacterFormPanel.java
 │                   └── MainWindow.java
-│ 
-├── Ukuran_Awal.png
-├── Ukuran_Diperbesar.png
-├── Ukuran_Perubahan.png
-└── README.md
-
-## Identitas Mahasiswa
+├── Eror_Nama_Duplikat.png
+├── Eror_Nama_kosong.png
+├── README.md
+└── Tambah_karakter.png
 
 Nama: Jeremia Prananta Ginting
 NIM : 253303621201
-Google Docs Bagian D : [JavaVisual_Tp12_253303621201_Jeremia Prananta Ginting](https://docs.google.com/document/d/1SfIMGmkid2Spuj5xicZQ5YpW4DVkPNjFD8bjE1vVObg/edit?usp=sharing).
+Google Docs Bagian D : [JavaVisual_Tp14_253303621201_Jeremia Prananta Ginting](https://docs.google.com/document/d/1WG1b-n9OncdcibUzfsu2Si_pydB1Za2c6iCaSOy31QI/edit?usp=sharing).

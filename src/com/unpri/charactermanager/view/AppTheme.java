@@ -43,6 +43,8 @@ public final class AppTheme {
             case WARRIOR: return Color.decode("#d63031");
             case MAGE: return Color.decode("#0984e3");
             case ARCHER: return Color.decode("#00b894");
+            case HEALER: return Color.decode("#e84393");
+            case MARLIN: return Color.decode("#6c5ce7");
             default: return Color.GRAY;
         }
     }
@@ -53,6 +55,8 @@ public final class AppTheme {
             case WARRIOR: return "Warrior: jarak dekat, HP tinggi";
             case MAGE: return "Mage: serangan sihir, HP rendah";
             case ARCHER: return "Archer: jarak jauh, seimbang";
+            case HEALER: return "Healer: pemulih HP, pertahanan sedang";
+            case MARLIN: return "Marlin: role legendaris rahasia";
             default: return "Role belum terdaftar";
         }
     }
