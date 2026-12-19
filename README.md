@@ -1,36 +1,12 @@
-## AP3 - Character Manager (Java Visual SIH-6406)
+# Tp3 - Character Manager (Java Visual SIH-6406)
 Aplikasi ini adalah sistem manajemen karakter sederhana berbasis teks (Console-based Game Character Manager) yang dibangun menggunakan bahasa pemrograman Java. Proyek ini menerapkan prinsip Pemrograman Berorientasi Objek (OOP), khususnya enkapsulasi (Encapsulation) dengan pembatasan hak akses atribut menggunakan setter, getter, serta fungsi validasi nilai logika. Sistem juga mendukung kalkulasi otomatis status karakter (HP dan Attack) berdasarkan level serta fitur pelacakan kondisi hidup/mati karakter.
 
-### Screenshot Output Terminal ap3
+### Screenshot Output Terminal Tp3
 Screenshot ini mendokumentasikan demo sebelumnya yang menampilkan hasil `isAlive()`. `Main.java` sekarang menjalankan demo CRUD v0.2.
 
-![Screenshot output terminal Character Manager] ![Screenshot AP3](./Bukti_Ap_3.png)
+![Screenshot output terminal Character Manager](screenshots/Bukti_Tp3.png)
 
-## Struktur Project
-Struktur Folder Project
-
-CharacterMaager_/
-├── src/
-│   ├── Main.java
-│   └── com/
-│       └── unpri/
-│           └── charactermanager/
-│               │── model/
-│               │   ├── Character.java
-│               │   │── CharacterType.java
-│               │   └── CharacterManager.java
-│               └── view/
-│                   │── AppThema.java
-│                   └── MainWindow.java                  
-│              
-├── Bukti_Ap_3.png
-│── Bukti_Ap_6.png
-├── Bukti_Ap_10.png
-├── Bukti_Ap_13_sebelum.png
-├── Bukti_Ap_13_sebelum.png
-└── README.md
-
-## AP6 - Fitur Baru: Pencarian Karakter Terkuat (findStrongest)
+# Tp5 - Fitur Baru: Pencarian Karakter Terkuat (findStrongest)
 
 1. Rasional / Alasan Fitur
 Dalam pengembangan sebuah game atau sistem RPG, mengetahui entitas atau karakter mana yang memiliki statistik tertinggi (terkuat) merupakan fitur analisis data yang sangat krusial. Fitur findStrongest() ditambahkan untuk mempermudah sistem dalam menyaring karakter dengan daya serang (attackPower) paling mendominasi tanpa mengharuskan layer aplikasi melakukan pengurutan (sorting) manual di sisi luar.
@@ -38,19 +14,62 @@ Dalam pengembangan sebuah game atau sistem RPG, mengetahui entitas atau karakter
 2. Menjaga Prinsip OOP & Enkapsulasi
 Defensive Design: Method mengembalikan satu objek Character tunggal atau nilai null apabila sistem belum memiliki data karakter sama sekali.
 No Information Leakage: Struktur data internal ArrayList<Character> characterList milik CharacterManager tetap terkunci rapat di dalam class (private). Akses luar murni hanya mendapatkan hasil kalkulasi/pencarian objek spesifik tanpa diberi celah untuk memodifikasi atau menambah isi list secara ilegal.
-### Screenshot Output Terminal ap6
-![Screenshot AP6](./Bukti_Ap_6.png)
 
-## AP10 — Character Manager GUI dan Statistik Karakter
+## TP5 — Fitur dan Bukti
+
+TP5 menambahkan pengelolaan koleksi karakter dan analitik:
+
+- `Character.equals()` membandingkan nama secara case-sensitive; `hashCode()` mengikuti atribut nama.
+- `CharacterManager` menyediakan tambah, cari, hapus, hitung total, dan `getAllCharacters()` yang mengembalikan defensive copy.
+- `Main` menguji penolakan nama duplikat, CRUD dasar, rata-rata level (termasuk manager kosong), pencarian berdasarkan tipe, dan eksperimen reference/list salinan.
+- `getAverageLevel()` menghindari pembagian nol dan mengembalikan `0` saat koleksi kosong.
+- `findByType(CharacterType type)` mengembalikan list baru berisi karakter bertipe yang diminta.
+### Bukti Output CRUD dan Eksperimen Reference
+
+Screenshot berikut menunjukkan output program, termasuk penghapusan, statistik, dan eksperimen reference:
+![Screenshot output terminal Character Manager](screenshots/Bukti_Tp5.png)
+
+### Fitur Analitik Bagian C
+
+`CharacterManager.countByType(CharacterType type)` menghitung jumlah karakter untuk tipe yang diminta dan hanya mengembalikan `int`, bukan `ArrayList` internal. Ini menjaga encapsulation: pemanggil dapat membaca ringkasan tanpa memperoleh akses untuk mengubah koleksi manager. Method memiliki Javadoc, dan `Main` mencetak jumlah karakter `WARRIOR`.
+
+### Analisis Bagian D
+
+Analisis reference, primitive value, `static`, `equals()`, dan defensive copy tersedia di [Google Docs TP05 — JavaVisual_253303621201_Tp5_Jeremia Prananta Ginting](https://docs.google.com/document/d/1y3qjkZuXPOwjQetv4rzQx8yL6N2YSM8_k1-nL1p8JIY/edit?usp=sharing).
+
+# TP8 — Character Manager GUI dan Statistik Karakter
 1. Aliran Data dan Penerapan MVC
 Aliran data aplikasi dimulai dari Main.java, yang membuat objek Character dan menambahkan data karakter ke CharacterManager. Selanjutnya, Main.java mengambil daftar karakter melalui method getAllCharacters() dan mengirimkannya ke MainWindow untuk ditampilkan dalam antarmuka Java Swing. Dalam konsep MVC, package model bertanggung jawab terhadap data dan logika karakter, sedangkan MainWindow berperan sebagai bagian View yang menampilkan data kepada pengguna. Main.java mengatur proses inisialisasi dan menghubungkan Model dengan View, sementara statistik rata-rata level dihitung berdasarkan daftar karakter yang diterima oleh View.
 
 2. Karakter Baru dan Alasan Pemilihan Tipe/Level
 Dua karakter baru ditambahkan untuk memenuhi kebutuhan minimal lima karakter sekaligus memberikan variasi tipe dan level pada aplikasi. Srikandi — ARCHER, Level 2: Dipilih sebagai karakter pemanah dengan level awal yang relatif rendah untuk menunjukkan variasi statistik pada karakter yang masih berkembang. Bima — WARRIOR, Level 6: Dipilih sebagai karakter petarung dengan level lebih tinggi untuk memberikan perbandingan statistik dengan karakter berlevel rendah serta membantu menguji perhitungan rata-rata level. Penambahan karakter dengan tipe dan level yang berbeda memungkinkan aplikasi menampilkan data yang lebih bervariasi dan menguji apakah statistik rata-rata level dihitung berdasarkan seluruh karakter secara akurat.
-### Screenshot Output Terminal ap10
-![Screenshot AP10](./Bukti_Ap_10.png)
 
-### AP13 — Dokumentasi Pembaruan GUI & Manajemen Tema
+### Sebelum Perubahan
+
+Berikut tampilan sebelum daftar karakter dinamis dan statistik rata-rata ditambahkan:
+
+![MainWindow sebelum perubahan TP8](screenshots/Sebelum_Tp8.png)
+
+### Sesudah Perubahan
+
+Berikut MainWindow setelah menampilkan lima karakter secara dinamis beserta statistik rata-rata level:
+
+![MainWindow TP8 setelah perubahan: lima karakter dan statistik rata-rata level](screenshots/Sesudah_Tp8.png)
+
+### Aliran Data dan MVC
+
+`Main` menyiapkan data karakter melalui `CharacterManager`, yang bertindak sebagai bagian Model untuk mengelola koleksi. `Main` lalu mengambil salinan koleksi dengan `getAllCharacters()` dan meneruskannya ke constructor `MainWindow`. `MainWindow` berperan sebagai View: ia mengiterasi data tersebut untuk menampilkan lima karakter dan menghitung rata-rata level. Dengan demikian, pengelolaan data berada di Model, sedangkan penyajian antarmuka berada di View dan `Main` mengoordinasikan keduanya.
+
+### Karakter Tambahan
+
+- **Brisa — HEALER, level 6:** dipilih sebagai karakter pendukung dengan level lebih tinggi agar variasi tipe dan statistik di daftar lebih terlihat.
+- **Raka — WARRIOR, level 2:** dipilih sebagai petarung pemula; levelnya yang rendah memberi kontras dengan karakter level tinggi seperti Brisa.
+
+### Google Docs Bagian D — TP08
+
+Analisis GUI dan MVC tersedia di [JavaVisual_Tp8_253303621201_Jeremia Prananta Ginting](https://docs.google.com/document/d/1jHux_H1N2GJDQ0PjGE_Viuxbh4arjsCe6VSF1TeBf5g/edit?usp=sharing). Dokumen dibagikan dengan akses **Anyone with the link — Viewer**.
+
+# TP10 — Dokumentasi Pembaruan GUI & Manajemen Tema
 
 ## 1. Rasionalisasi Pemisahan Data Warna (AppTheme vs Character)
 Penyimpanan data warna dikelola secara terpusat di dalam kelas `AppTheme` (atau `AppThema`) dan bukan di dalam kelas `Character` demi menjaga prinsip *Separation of Concerns* (Pemisahan Tanggung Jawab) pada arsitektur MVC. Kelas `Character` murni bertindak sebagai *Model* yang hanya bertanggung jawab atas logika data dan status internal karakter seperti nama, level, atau poin kesehatan. Jika warna dimasukkan ke dalam kelas `Character`, hal tersebut akan merusak enkapsulasi karena memaksa komponen *Model* untuk memahami elemen visual grafis yang merupakan ranah penuh dari komponen *View*. Dengan pendekatan ini, perubahan tema visual seluruh aplikasi di masa mendatang dapat dilakukan dengan cepat hanya melalui satu file konfigurasi saja tanpa berisiko merusak logika bisnis inti.
@@ -63,13 +82,33 @@ Untuk meningkatkan kualitas antarmuka dan pengalaman pengguna (UX), berikut adal
 * **Mekanisme Informasi Melayang (`Dynamic HTML Tooltip`)**
   * *Alasan:* Properti ini diimplementasikan untuk mempertahankan estetika jendela aplikasi agar tetap bersih, minimalis, dan ringkas. Rincian status sekunder yang padat seperti daya tahan (`hitPoints`) dan daya serang (`attackPower`) dipindahkan ke dalam *hover tooltip* berformat HTML sehingga pengguna tetap dapat meninjau statistik mendalam tanpa membuat tata letak utama menjadi penuh sesak.
 
-## Screenshot Output (sebelum vs sesudah)
+## Bagian B 
+Sebelum dan Sesudah Cracter  di tambah kan 
 ### Sebelum
-![Screenshot AP13 Sebelum](./Bukti_Ap_13_sebelum.png)
+![sebelum menambahkan charcter ke dalam main minimal 6 character](screenshots/Sebelum_Ditambah_Tp10.png)
 ### Sesudah
-![Screenshot AP13 Sesudah](./Bukti_Ap_13_sesudah.png)
+![sesudah menambahkan charcter ke dalam main minimal 6 character](screenshots/Sesudah_Ditambah_Tp10.png)
 
-# AP16 — Dokumentasi Pembaruan GUI, Manajemen Tema & Pengembangan Antarmuka Grafis Terstruktur (v0.5)
+### Pemisahan Tema
+
+Warna disimpan di `AppTheme` agar seluruh tampilan memakai palet yang konsisten dan perubahan tema dapat dilakukan di satu tempat. `Character` adalah bagian Model yang menyimpan data serta aturan karakter, bukan detail presentasi seperti warna layar. Pemisahan ini menjaga Model tetap dapat digunakan tanpa Swing dan mencegah logika tampilan tersebar ke dalam data domain.
+
+### Properti tambahan
+
+- **Tooltip berisi deskripsi role, HP, dan ATK:** memberi detail tambahan saat pengguna mengarahkan kursor tanpa membuat kartu utama lebih padat.
+- **Kartu level 1 dinonaktifkan:** menandai karakter pemula yang belum aktif dan membedakannya secara visual dari karakter siap pakai.
+
+## Bagian B
+Sebelum dan sesudah perubahan dari Tp8 menjadi Tp10
+### Sebelum
+![sebelum Perubahan](screenshots/Sebelum_Perubahan_Tp10.png)
+### Sesudah
+![sesudah Perubahan](screenshots/Sesudah_Perubahan_Tp10.png)
+
+## Analisis Bagian D
+Dokumen [JavaVisual_Tp10_253303621201_Jeremia Prananta Ginting](https://docs.google.com/document/d/1522bXuf7yOsX-QCsWwyEu4iOyNAfk8nZphUZzhaPkmo/edit?usp=sharing) memuat analisis lebih dari 500 kata tentang pola JavaBeans, JLabel opaque, ukuran dan layout Swing, pemisahan warna menurut MVC, serta logical font dan `deriveFont
+
+# TP12 — Dokumentasi Pembaruan GUI, Manajemen Tema & Pengembangan Antarmuka Grafis Terstruktur (v0.5)
 ## Analisis Pemilihan Layout Antarmuka (v0.5)
 
 ### 1. Mengapa GridLayout (2x2) Dipilih untuk Panel Statistik?
@@ -90,10 +129,7 @@ Aplikasi ini dibangun menggunakan arsitektur panel bersarang (*nested panels*) y
 *   **Alasan Penolakan Absolute Layout (`setLayout(null)`):** Layout absolut ditolak karena sifatnya yang kaku dan tidak responsif. Jika menggunakan koordinat piksel tetap (`setBounds`), komponen tidak akan bisa menyesuaikan diri saat jendela aplikasi di-resize oleh pengguna di Windows, yang mengakibatkan teks terpotong atau menyisakan ruang kosong mati (*dead space*).
 *   **Alasan Penolakan FlowLayout:** `FlowLayout` ditolak untuk panel statistik maupun panel daftar karakter karena sifat alirannya yang menyamping. Jika ruang horizontal menyempit, komponen akan bergeser ke bawah secara tidak beraturan, merusak visual baris-kolom statistik serta mematahkan orientasi vertikal kartu karakter yang seharusnya konsisten berbaris ke bawah.
 
-### 6. Wireframe & Desain Antarmuka
-*(Silakan gambar sketsa kasar kotak-kotak BorderLayout atau gunakan alat bantu diagram, lalu simpan ke folder proyek Anda dan tautkan di sini)*
-
-### 7. Tabel Pengamatan Resize Jendela
+### 6. Tabel Pengamatan Resize Jendela
 
 Berikut adalah analisis komparatif antara prediksi teoritis tata letak layout dan hasil aktual saat jendela aplikasi dimanipulasi ukurannya pada sistem operasi Windows:
 
@@ -106,25 +142,66 @@ Berikut adalah analisis komparatif antara prediksi teoritis tata letak layout da
 
 ## Screenshot Output Terminal ap16
 1. Ukuran Awal (Default Window Size):
-   ![Ukuran Awal](./Ukuran_Awal.png)
+   ![Ukuran Awal](Ukuran_Perubahan.png)
 
 2. Jendela Dilebarkan (Maximized / Resized Large):
-   ![Jendela Dilebarkan](./Dilebarkan.png)
+   ![Jendela Dilebarkan](Ukuran_Diperbesar.png)
 
 3. Jendela Dikecilkan (Minimized / Vertikal Scrollbar Aktif):
-   ![Jendela Dikecilkan](./Minimized.png)
+   ![Jendela Dikecilkan](Ukuran_Perubahan.png)
 
+## Wireframe MainWindow v0.5
+
++------------------------------------------------------------------+
+| JPanel header — BorderLayout.NORTH                               |
+|   JLabel judul                                                   |
+|   JPanel statistik — GridLayout(2, 2)                            |
++-----------------------------------------------+------------------+
+| JScrollPane — BorderLayout.CENTER             | JPanel legenda   |
+|   JPanel kartu karakter                       | BorderLayout.EAST|
+|   GridLayout(0, 1)                            | BoxLayout Y_AXIS |
+|                                               |                  |
++-----------------------------------------------+------------------+
+| JPanel status — BorderLayout.SOUTH                               |
+|   BorderLayout: status kiri, versi kanan                         |
++------------------------------------------------------------------+
+
+
+Panel utama menggunakan `BorderLayout`: header berada di utara, daftar kartu yang dapat digulir di tengah, legenda role di timur, dan status di selatan. Daftar karakter memakai `GridLayout(0, 1)` agar kartu tersusun satu kolom; legenda memakai `BoxLayout` pada sumbu Y agar chip role tersusun vertikal. Bar status memakai `BorderLayout`, dengan informasi status di kiri dan versi di kanan. Saat jendela dilebarkan, kedua label tetap menempel di sisi masing-masing dan ruang tambahan berada di antara keduanya; konstanta versi yang sama juga dipakai pada judul jendela.
+
+Diagram wireframe di atas menunjukkan header dengan ringkasan statistik, daftar kartu yang dapat digulir, legenda role, dan bar status. Struktur panel bersarang terdiri atas `headerArea` yang menampung baris judul dan panel statistik; panel statistik membagi empat metrik dalam `GridLayout(2, 2)`. Area daftar membungkus panel kartu di dalam `holder` lalu `JScrollPane`, sedangkan legenda memakai `BoxLayout` vertikal. Panel luar menggunakan `BorderLayout` agar header, daftar, legenda, dan status menempati wilayah yang terpisah.
+
+Praktik TP12 menyempurnakan `MainWindow` v0.5 dengan menampilkan pesan status di sisi kiri bar bawah dan label versi di sisi kanan. Keduanya ditempatkan menggunakan `BorderLayout`, sehingga ketika jendela dilebarkan, label tetap berada di ujung masing-masing dan ruang tambahan mengisi bagian tengah. Nilai versi diambil dari satu konstanta `APP_VERSION` yang digunakan bersama oleh judul jendela dan label versi agar keduanya tidak berbeda. Bar status memakai `FONT_MONO` dan `TEXT_MUTED` agar tampil konsisten dengan tema aplikasi.
+
+Panel statistik baru ditempatkan di bawah baris judul dan menggunakan `GridLayout(2, 2)` untuk menampilkan total karakter, rata-rata level, level tertinggi, dan jumlah variasi role dalam empat sel seragam. `GridLayout` dipilih karena setiap metrik mendapat ruang konsisten sehingga mudah dipindai. `FlowLayout` ditolak untuk panel ini karena ukuran dan pembungkusan komponennya mengikuti teks, sehingga ringkasan tidak tersusun sebagai kisi yang tetap. Daftar pengujian di `Main.java` memuat delapan karakter dengan variasi role dan level agar scrollbar serta statistik dapat diamati.
+
+### Google Docs Bagian D
+Analisis Bagian D TP12 tersedia di [JavaVisual_Tp12_253303621201_Jeremia Prananta Ginting](https://docs.google.com/document/d/1SfIMGmkid2Spuj5xicZQ5YpW4DVkPNjFD8bjE1vVObg/edit?usp=sharing).
+
+### Struktur Folder Project
+CharacterManager/
+├── screenshots/
+│ 
+├── src/
+│   ├── Main.java
+│   └── com/
+│       └── unpri/
+│           └── charactermanager/
+│               ├── model/
+│               │   ├── Character.java
+│               │   ├── CharacterManager.java
+│               │   └── CharacterType.java
+│               └── view/
+│                   ├── AppTheme.java
+│                   └── MainWindow.java
+│ 
+├── Ukuran_Awal.png
+├── Ukuran_Diperbesar.png
+├── Ukuran_Perubahan.png
+└── README.md
 
 ## Identitas Mahasiswa
 
 Nama: Jeremia Prananta Ginting
 NIM : 253303621201
-Link Google Docs ap3 :
-
-Link Google Docs ap6 :
-
-Link Google Docs ap10:https://docs.google.com/document/d/1jHux_H1N2GJDQ0PjGE_Viuxbh4arjsCe6VSF1TeBf5g/edit?usp=sharing
-
-Link Google Docs ap13 :https://docs.google.com/document/d/1522bXuf7yOsX-QCsWwyEu4iOyNAfk8nZphUZzhaPkmo/edit?usp=sharing
-
-Link Google Docs ap16 : https://docs.google.com/document/d/1dmA4oND4ZB_ZYgq7E0PeEOuvnm7fgDexVQ0pTH3da1c/edit?usp=sharing
+Google Docs Bagian D : [JavaVisual_Tp12_253303621201_Jeremia Prananta Ginting](https://docs.google.com/document/d/1SfIMGmkid2Spuj5xicZQ5YpW4DVkPNjFD8bjE1vVObg/edit?usp=sharing).
