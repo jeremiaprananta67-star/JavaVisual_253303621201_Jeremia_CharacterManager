@@ -136,15 +136,15 @@ Berikut adalah analisis komparatif antara prediksi teoritis tata letak layout da
 | **EAST** (Legenda Role) | Tinggi panel akan memanjang mengikuti tinggi jendela. Lebar panel akan tetap statis mengikuti ukuran komponen terlebar di dalam `BoxLayout`. | Komponen label role tetap berada di tengah (`CENTER_ALIGNMENT`). `Box.createVerticalGlue()` sukses mendorong sisa ruang kosong ke bawah, menjaga susunan tetap rapi. | Sesuai |
 | **SOUTH** (Status Bar) | Tetap mengunci posisi di bagian terbawah jendela. Teks sistem akan merapat ke kiri (`WEST`) dan teks versi `"v0.5"` akan merapat penuh ke sudut kanan (`EAST`). | Panel status bar tetap berada di dasar frame. Teks info dan versi terpisah secara otomatis ke ujung kiri dan kanan berkat sifat pembagian wilayah `BorderLayout`. | Sesuai |
 
-## Screenshot Output Terminal ap16
+## Screenshot Output Terminal Tp12
 1. Ukuran Awal (Default Window Size):
-   ![Ukuran Awal](Ukuran_Perubahan.png)
+   ![Ukuran Awal](screenshots/Ukuran_Perubahan.png)
 
 2. Jendela Dilebarkan (Maximized / Resized Large):
-   ![Jendela Dilebarkan](Ukuran_Diperbesar.png)
+   ![Jendela Dilebarkan](screenshots/Ukuran_Diperbesar.png)
 
 3. Jendela Dikecilkan (Minimized / Vertikal Scrollbar Aktif):
-   ![Jendela Dikecilkan](Ukuran_Perubahan.png)
+   ![Jendela Dikecilkan](screenshots/Ukuran_Perubahan.png)
 
 ## Wireframe MainWindow v0.5
 +------------------------------------------------------------------+
@@ -242,6 +242,7 @@ CharacterMaager_/
 │                   ├── AppTheme.java
 │                   ├── CharacterFormPanel.java
 │                   └── MainWindow.java
+│
 ├── Eror_Nama_Duplikat.png
 ├── Eror_Nama_kosong.png
 ├── README.md
