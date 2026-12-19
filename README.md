@@ -1,34 +1,12 @@
-## AP3 - Character Manager (Java Visual SIH-6406)
+## Tp3 - Character Manager (Java Visual SIH-6406)
 Aplikasi ini adalah sistem manajemen karakter sederhana berbasis teks (Console-based Game Character Manager) yang dibangun menggunakan bahasa pemrograman Java. Proyek ini menerapkan prinsip Pemrograman Berorientasi Objek (OOP), khususnya enkapsulasi (Encapsulation) dengan pembatasan hak akses atribut menggunakan setter, getter, serta fungsi validasi nilai logika. Sistem juga mendukung kalkulasi otomatis status karakter (HP dan Attack) berdasarkan level serta fitur pelacakan kondisi hidup/mati karakter.
 
-### Screenshot Output Terminal ap3
+### Screenshot Output Terminal Tp3
 Screenshot ini mendokumentasikan demo sebelumnya yang menampilkan hasil `isAlive()`. `Main.java` sekarang menjalankan demo CRUD v0.2.
 
-![Screenshot output terminal Character Manager] ![Screenshot AP3](./Bukti_Ap_3.png)
+![Screenshot output terminal Character Manager](Bukti_Tp3.png)
 
-## Struktur Project
-Struktur Folder Project
-
-CharacterMaager_/
-├── src/
-│   ├── Main.java
-│   └── com/
-│       └── unpri/
-│           └── charactermanager/
-│               │── model/
-│               │   ├── Character.java
-│               │   │── CharacterType.java
-│               │   └── CharacterManager.java
-│               └── view/
-│                   └── MainWindow.java
-│                   
-│              
-├── Bukti_Ap_3.png
-│── Bukti_Ap_6.png
-├── Bukti_Ap_10.png
-└── README.md
-
-## AP6 - Fitur Baru: Pencarian Karakter Terkuat (findStrongest)
+## Tp5 - Fitur Baru: Pencarian Karakter Terkuat (findStrongest)
 
 1. Rasional / Alasan Fitur
 Dalam pengembangan sebuah game atau sistem RPG, mengetahui entitas atau karakter mana yang memiliki statistik tertinggi (terkuat) merupakan fitur analisis data yang sangat krusial. Fitur findStrongest() ditambahkan untuk mempermudah sistem dalam menyaring karakter dengan daya serang (attackPower) paling mendominasi tanpa mengharuskan layer aplikasi melakukan pengurutan (sorting) manual di sisi luar.
@@ -36,22 +14,84 @@ Dalam pengembangan sebuah game atau sistem RPG, mengetahui entitas atau karakter
 2. Menjaga Prinsip OOP & Enkapsulasi
 Defensive Design: Method mengembalikan satu objek Character tunggal atau nilai null apabila sistem belum memiliki data karakter sama sekali.
 No Information Leakage: Struktur data internal ArrayList<Character> characterList milik CharacterManager tetap terkunci rapat di dalam class (private). Akses luar murni hanya mendapatkan hasil kalkulasi/pencarian objek spesifik tanpa diberi celah untuk memodifikasi atau menambah isi list secara ilegal.
-### Screenshot Output Terminal ap6
-![Screenshot AP6](./Bukti_Ap_6.png)
 
-## AP10 — Character Manager GUI dan Statistik Karakter
+## TP5 — Fitur dan Bukti
+
+TP5 menambahkan pengelolaan koleksi karakter dan analitik:
+
+- `Character.equals()` membandingkan nama secara case-sensitive; `hashCode()` mengikuti atribut nama.
+- `CharacterManager` menyediakan tambah, cari, hapus, hitung total, dan `getAllCharacters()` yang mengembalikan defensive copy.
+- `Main` menguji penolakan nama duplikat, CRUD dasar, rata-rata level (termasuk manager kosong), pencarian berdasarkan tipe, dan eksperimen reference/list salinan.
+- `getAverageLevel()` menghindari pembagian nol dan mengembalikan `0` saat koleksi kosong.
+- `findByType(CharacterType type)` mengembalikan list baru berisi karakter bertipe yang diminta.
+### Bukti Output CRUD dan Eksperimen Reference
+
+Screenshot berikut menunjukkan output program, termasuk penghapusan, statistik, dan eksperimen reference:
+![Screenshot output terminal Character Manager](Bukti_Tp5.png)
+
+### Fitur Analitik Bagian C
+
+`CharacterManager.countByType(CharacterType type)` menghitung jumlah karakter untuk tipe yang diminta dan hanya mengembalikan `int`, bukan `ArrayList` internal. Ini menjaga encapsulation: pemanggil dapat membaca ringkasan tanpa memperoleh akses untuk mengubah koleksi manager. Method memiliki Javadoc, dan `Main` mencetak jumlah karakter `WARRIOR`.
+
+### Analisis Bagian D
+
+Analisis reference, primitive value, `static`, `equals()`, dan defensive copy tersedia di [Google Docs TP05 — JavaVisual_253303621201_Tp5_Jeremia Prananta Ginting](https://docs.google.com/document/d/1y3qjkZuXPOwjQetv4rzQx8yL6N2YSM8_k1-nL1p8JIY/edit?usp=sharing).
+
+## TP8 — Character Manager GUI dan Statistik Karakter
 1. Aliran Data dan Penerapan MVC
 Aliran data aplikasi dimulai dari Main.java, yang membuat objek Character dan menambahkan data karakter ke CharacterManager. Selanjutnya, Main.java mengambil daftar karakter melalui method getAllCharacters() dan mengirimkannya ke MainWindow untuk ditampilkan dalam antarmuka Java Swing. Dalam konsep MVC, package model bertanggung jawab terhadap data dan logika karakter, sedangkan MainWindow berperan sebagai bagian View yang menampilkan data kepada pengguna. Main.java mengatur proses inisialisasi dan menghubungkan Model dengan View, sementara statistik rata-rata level dihitung berdasarkan daftar karakter yang diterima oleh View.
 
 2. Karakter Baru dan Alasan Pemilihan Tipe/Level
 Dua karakter baru ditambahkan untuk memenuhi kebutuhan minimal lima karakter sekaligus memberikan variasi tipe dan level pada aplikasi. Srikandi — ARCHER, Level 2: Dipilih sebagai karakter pemanah dengan level awal yang relatif rendah untuk menunjukkan variasi statistik pada karakter yang masih berkembang. Bima — WARRIOR, Level 6: Dipilih sebagai karakter petarung dengan level lebih tinggi untuk memberikan perbandingan statistik dengan karakter berlevel rendah serta membantu menguji perhitungan rata-rata level. Penambahan karakter dengan tipe dan level yang berbeda memungkinkan aplikasi menampilkan data yang lebih bervariasi dan menguji apakah statistik rata-rata level dihitung berdasarkan seluruh karakter secara akurat.
-### Screenshot Output Terminal ap10
-![Screenshot AP10](./Bukti_Ap_10.png)
+
+### Sebelum Perubahan
+
+Berikut tampilan sebelum daftar karakter dinamis dan statistik rata-rata ditambahkan:
+
+![MainWindow sebelum perubahan TP8](Sebelum_Tp8.png)
+
+### Sesudah Perubahan
+
+Berikut MainWindow setelah menampilkan lima karakter secara dinamis beserta statistik rata-rata level:
+
+![MainWindow TP8 setelah perubahan: lima karakter dan statistik rata-rata level](Sesudah_Tp8.png)
+
+### Aliran Data dan MVC
+
+`Main` menyiapkan data karakter melalui `CharacterManager`, yang bertindak sebagai bagian Model untuk mengelola koleksi. `Main` lalu mengambil salinan koleksi dengan `getAllCharacters()` dan meneruskannya ke constructor `MainWindow`. `MainWindow` berperan sebagai View: ia mengiterasi data tersebut untuk menampilkan lima karakter dan menghitung rata-rata level. Dengan demikian, pengelolaan data berada di Model, sedangkan penyajian antarmuka berada di View dan `Main` mengoordinasikan keduanya.
+
+### Karakter Tambahan
+
+- **Brisa — HEALER, level 6:** dipilih sebagai karakter pendukung dengan level lebih tinggi agar variasi tipe dan statistik di daftar lebih terlihat.
+- **Raka — WARRIOR, level 2:** dipilih sebagai petarung pemula; levelnya yang rendah memberi kontras dengan karakter level tinggi seperti Brisa.
+
+### Google Docs Bagian D — TP08
+
+Analisis GUI dan MVC tersedia di [JavaVisual_Tp8_253303621201_Jeremia Prananta Ginting](https://docs.google.com/document/d/1jHux_H1N2GJDQ0PjGE_Viuxbh4arjsCe6VSF1TeBf5g/edit?usp=sharing). Dokumen dibagikan dengan akses **Anyone with the link — Viewer**.
+
+### Struktur Folder Project
+CharacterManager/
+├── src/
+│   ├── Main.java
+│   └── com/
+│       └── unpri/
+│           └── charactermanager/
+│               ├── model/
+│               │   ├── Character.java
+│               │   ├── CharacterManager.java
+│               │   └── CharacterType.java
+│               └── view/
+│                   └── MainWindow.java
+│
+├── Bukti_Tp3.png
+├── Bukti_Tp5.png
+├── Sebelum_Tp8.png
+├── Sesudah_Tp8.png
+└── README.md
+
 
 ## Identitas Mahasiswa
 
 Nama: Jeremia Prananta Ginting
 NIM : 253303621201
-Link Google Docs ap3 :
-Link Google Docs ap6 :
-Link Google Docs ap10:https://docs.google.com/document/d/1jHux_H1N2GJDQ0PjGE_Viuxbh4arjsCe6VSF1TeBf5g/edit?usp=sharing
+Google Docs Bagian D :[JavaVisual_Tp8_253303621201_Jeremia Prananta Ginting](https://docs.google.com/document/d/1jHux_H1N2GJDQ0PjGE_Viuxbh4arjsCe6VSF1TeBf5g/edit?usp=sharing)
