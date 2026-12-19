@@ -4,7 +4,7 @@ Aplikasi ini adalah sistem manajemen karakter sederhana berbasis teks (Console-b
 ### Screenshot Output Terminal Tp3
 Screenshot ini mendokumentasikan demo sebelumnya yang menampilkan hasil `isAlive()`. `Main.java` sekarang menjalankan demo CRUD v0.2.
 
-![Screenshot output terminal Character Manager](Bukti_Tp3.png)
+![Screenshot output terminal Character Manager](screenshots/Bukti_Tp3.png)
 
 ## Tp5 - Fitur Baru: Pencarian Karakter Terkuat (findStrongest)
 
@@ -27,7 +27,7 @@ TP5 menambahkan pengelolaan koleksi karakter dan analitik:
 ### Bukti Output CRUD dan Eksperimen Reference
 
 Screenshot berikut menunjukkan output program, termasuk penghapusan, statistik, dan eksperimen reference:
-![Screenshot output terminal Character Manager](Bukti_Tp5.png)
+![Screenshot output terminal Character Manager](screenshots/Bukti_Tp5.png)
 
 ### Fitur Analitik Bagian C
 
@@ -48,13 +48,13 @@ Dua karakter baru ditambahkan untuk memenuhi kebutuhan minimal lima karakter sek
 
 Berikut tampilan sebelum daftar karakter dinamis dan statistik rata-rata ditambahkan:
 
-![MainWindow sebelum perubahan TP8](Sebelum_Tp8.png)
+![MainWindow sebelum perubahan TP8](screenshots/Sebelum_Tp8.png)
 
 ### Sesudah Perubahan
 
 Berikut MainWindow setelah menampilkan lima karakter secara dinamis beserta statistik rata-rata level:
 
-![MainWindow TP8 setelah perubahan: lima karakter dan statistik rata-rata level](Sesudah_Tp8.png)
+![MainWindow TP8 setelah perubahan: lima karakter dan statistik rata-rata level](screenshots/Sesudah_Tp8.png)
 
 ### Aliran Data dan MVC
 
@@ -69,8 +69,50 @@ Berikut MainWindow setelah menampilkan lima karakter secara dinamis beserta stat
 
 Analisis GUI dan MVC tersedia di [JavaVisual_Tp8_253303621201_Jeremia Prananta Ginting](https://docs.google.com/document/d/1jHux_H1N2GJDQ0PjGE_Viuxbh4arjsCe6VSF1TeBf5g/edit?usp=sharing). Dokumen dibagikan dengan akses **Anyone with the link — Viewer**.
 
+### TP10 — Dokumentasi Pembaruan GUI & Manajemen Tema
+
+## 1. Rasionalisasi Pemisahan Data Warna (AppTheme vs Character)
+Penyimpanan data warna dikelola secara terpusat di dalam kelas `AppTheme` (atau `AppThema`) dan bukan di dalam kelas `Character` demi menjaga prinsip *Separation of Concerns* (Pemisahan Tanggung Jawab) pada arsitektur MVC. Kelas `Character` murni bertindak sebagai *Model* yang hanya bertanggung jawab atas logika data dan status internal karakter seperti nama, level, atau poin kesehatan. Jika warna dimasukkan ke dalam kelas `Character`, hal tersebut akan merusak enkapsulasi karena memaksa komponen *Model* untuk memahami elemen visual grafis yang merupakan ranah penuh dari komponen *View*. Dengan pendekatan ini, perubahan tema visual seluruh aplikasi di masa mendatang dapat dilakukan dengan cepat hanya melalui satu file konfigurasi saja tanpa berisiko merusak logika bisnis inti.
+
+## 2. Daftar Properti Tambahan Visual dan Alasan Pemilihan
+Untuk meningkatkan kualitas antarmuka dan pengalaman pengguna (UX), berikut adalah dua properti tambahan yang disematkan ke dalam kartu komponen GUI:
+
+* **Restriksi Akses Karakter Pemula (`setEnabled(false)`)**
+  * *Alasan:* Properti ini dipilih untuk memberikan indikasi visual yang kuat terhadap status kesiapan karakter. Karakter berlevel 1 dianggap sebagai entitas pemula (*trainee*) yang belum memiliki kapabilitas bertarung, sehingga komponen visualnya sengaja dinonaktifkan untuk menyimulasikan pembatasan akses interaksi dalam sistem permainan.
+* **Mekanisme Informasi Melayang (`Dynamic HTML Tooltip`)**
+  * *Alasan:* Properti ini diimplementasikan untuk mempertahankan estetika jendela aplikasi agar tetap bersih, minimalis, dan ringkas. Rincian status sekunder yang padat seperti daya tahan (`hitPoints`) dan daya serang (`attackPower`) dipindahkan ke dalam *hover tooltip* berformat HTML sehingga pengguna tetap dapat meninjau statistik mendalam tanpa membuat tata letak utama menjadi penuh sesak.
+
+## Bagian B 
+Sebelum dan Sesudah Cracter  di tambah kan 
+# Sebelum
+![sebelum menambahkan charcter ke dalam main minimal 6 character](Sebelum_Ditambah_Tp10.png)
+# Sesudah
+![sesudah menambahkan charcter ke dalam main minimal 6 character](Sesudah_Ditambah_Tp10.png)
+
+### Pemisahan Tema
+
+Warna disimpan di `AppTheme` agar seluruh tampilan memakai palet yang konsisten dan perubahan tema dapat dilakukan di satu tempat. `Character` adalah bagian Model yang menyimpan data serta aturan karakter, bukan detail presentasi seperti warna layar. Pemisahan ini menjaga Model tetap dapat digunakan tanpa Swing dan mencegah logika tampilan tersebar ke dalam data domain.
+
+### Properti tambahan
+
+- **Tooltip berisi deskripsi role, HP, dan ATK:** memberi detail tambahan saat pengguna mengarahkan kursor tanpa membuat kartu utama lebih padat.
+- **Kartu level 1 dinonaktifkan:** menandai karakter pemula yang belum aktif dan membedakannya secara visual dari karakter siap pakai.
+
+## Bagian B
+Sebelum dan sesudah perubahan dari Tp8 menjadi Tp10
+# Sebelum
+![sebelum Perubahan](Sebelum_Perubahan_Tp10.png)
+# Sesudah
+![sesudah Perubahan](Sesudah_Perubahan_Tp10.png)
+### Analisis Bagian D
+
+Dokumen [JavaVisual_Tp10_253303621201_Jeremia Prananta Ginting](https://docs.google.com/document/d/1522bXuf7yOsX-QCsWwyEu4iOyNAfk8nZphUZzhaPkmo/edit?usp=sharing) memuat analisis lebih dari 500 kata tentang pola JavaBeans, JLabel opaque, ukuran dan layout Swing, pemisahan warna menurut MVC, serta logical font dan `deriveFont
+
+
 ### Struktur Folder Project
 CharacterManager/
+├── screenshots/
+│ 
 ├── src/
 │   ├── Main.java
 │   └── com/
@@ -81,17 +123,17 @@ CharacterManager/
 │               │   ├── CharacterManager.java
 │               │   └── CharacterType.java
 │               └── view/
+│                   ├── AppTheme.java
 │                   └── MainWindow.java
-│
-├── Bukti_Tp3.png
-├── Bukti_Tp5.png
-├── Sebelum_Tp8.png
-├── Sesudah_Tp8.png
+│ 
+├── Sebelum_Ditambah_Tp10.png
+├── Sebelum_Perubahan_Tp10.png
+├── Sesudah_Ditambah_Tp10.png
+├── Sesudah_Perubahan_Tp10.png
 └── README.md
-
 
 ## Identitas Mahasiswa
 
 Nama: Jeremia Prananta Ginting
 NIM : 253303621201
-Google Docs Bagian D :[JavaVisual_Tp8_253303621201_Jeremia Prananta Ginting](https://docs.google.com/document/d/1jHux_H1N2GJDQ0PjGE_Viuxbh4arjsCe6VSF1TeBf5g/edit?usp=sharing)
+Google Docs Bagian D : [JavaVisual_Tp10_253303621201_Jeremia Prananta Ginting](https://docs.google.com/document/d/1522bXuf7yOsX-QCsWwyEu4iOyNAfk8nZphUZzhaPkmo/edit?usp=sharing)
