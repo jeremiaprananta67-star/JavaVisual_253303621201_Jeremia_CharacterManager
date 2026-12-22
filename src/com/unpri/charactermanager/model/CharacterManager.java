@@ -22,11 +22,11 @@ public class CharacterManager {
      */
     public boolean addCharacter(Character character) {
         if (characterList.contains(character)) {
-            System.out.println("❌ Gagal: karakter dengan nama '" + character.getName() + "' sudah ada!");
+            System.out.println("Gagal: karakter dengan nama '" + character.getName() + "' sudah ada!");
             return false;
         }
         characterList.add(character);
-        System.out.println("✅ Karakter '" + character.getName() + "' berhasil ditambahkan.");
+        System.out.println("Karakter '" + character.getName() + "' berhasil ditambahkan.");
         return true;
     }
 
@@ -42,11 +42,11 @@ public class CharacterManager {
     public boolean removeCharacter(String name) {
         Character character = findByName(name);
         if (character == null) {
-            System.out.println("❌ Gagal: karakter dengan nama '" + name + "' tidak ditemukan.");
+            System.out.println("Gagal: karakter dengan nama '" + name + "' tidak ditemukan.");
             return false;
         }
         characterList.remove(character);
-        System.out.println("✅ Karakter '" + name + "' berhasil dihapus.");
+        System.out.println("Karakter '" + name + "' berhasil dihapus.");
         return true;
     }
 
@@ -78,5 +78,26 @@ public class CharacterManager {
 
     public ArrayList<Character> getAllCharacters() {
         return new ArrayList<>(characterList);
+    }
+
+    /**
+     * Mengembalikan karakter dengan attackPower terbesar.
+     * Method tidak mengekspos ArrayList internal dan mengembalikan null
+     * jika manager tidak memiliki karakter.
+     *
+     * @return karakter terkuat berdasarkan attackPower, atau null jika kosong
+     */
+    public Character findStrongest() {
+        if (characterList.isEmpty()) {
+            return null;
+        }
+
+        Character strongest = characterList.get(0);
+        for (Character character : characterList) {
+            if (character.getAttackPower() > strongest.getAttackPower()) {
+                strongest = character;
+            }
+        }
+        return strongest;
     }
 }

@@ -1,14 +1,14 @@
-## AP3 - Character Manager (Java Visual SIH-6406)
-Aplikasi ini adalah sistem manajemen karakter sederhana berbasis teks (Console-based Game Character Manager) yang dibangun menggunakan bahasa pemrograman Java. Proyek ini menerapkan prinsip Pemrograman Berorientasi Objek (OOP), khususnya enkapsulasi (Encapsulation) dengan pembatasan hak akses atribut menggunakan setter, getter, serta fungsi validasi nilai logika. Sistem juga mendukung kalkulasi otomatis status karakter (HP dan Attack) berdasarkan level serta fitur pelacakan kondisi hidup/mati karakter.
+# Character Manager - TP3/AP6 (Java Visual SIH-6406)
 
-### Screenshot Output Terminal ap3
-Screenshot ini mendokumentasikan demo sebelumnya yang menampilkan hasil `isAlive()`. `Main.java` sekarang menjalankan demo CRUD v0.2.
+Repository ini berisi implementasi fondasi model dan pengelolaan koleksi karakter berbasis Java console. CharacterManager menerapkan encapsulation untuk menyimpan ArrayList internal, pencarian dan penghapusan berdasarkan nama, filter berdasarkan tipe, statistik level, serta pengujian reference dan defensive copy.
 
-![Screenshot output terminal Character Manager] ![Screenshot AP3](./Bukti_Ap_3.png)
+## Screenshot Output Terminal AP6
+
+![Screenshot output terminal AP6](Bukti_Ap_6.png)
 
 ## Struktur Project
-Struktur Folder Project
 
+```text
 CharacterMaager_/
 ├── src/
 │   ├── Main.java
@@ -20,26 +20,27 @@ CharacterMaager_/
 │                   ├── CharacterManager.java
 │                   └── CharacterType.java
 ├── Bukti_Ap_3.png
-│── Bukti_Ap_6.png
+├── Bukti_Ap_6.png
 └── README.md
+```
 
-## AP6 - Fitur Baru: Pencarian Karakter Terkuat (findStrongest)
+## Fitur AP6
 
-1. Rasional / Alasan Fitur
-Dalam pengembangan sebuah game atau sistem RPG, mengetahui entitas atau karakter mana yang memiliki statistik tertinggi (terkuat) merupakan fitur analisis data yang sangat krusial. Fitur findStrongest() ditambahkan untuk mempermudah sistem dalam menyaring karakter dengan daya serang (attackPower) paling mendominasi tanpa mengharuskan layer aplikasi melakukan pengurutan (sorting) manual di sisi luar.
+- `Character.equals()` membandingkan nama karakter sehingga dua object terpisah dengan nama yang sama dianggap duplikat untuk aturan manager.
+- `CharacterManager` mendukung penambahan, pencarian, penghapusan, total karakter, daftar karakter, rata-rata level, dan pencarian berdasarkan tipe.
+- Nama duplikat ditolak. `getAverageLevel()` mengembalikan `0` ketika tidak ada karakter.
+- `getAllCharacters()` mengembalikan salinan ArrayList, sehingga perubahan pada struktur daftar hasil tidak langsung mengubah daftar internal.
 
-2. Menjaga Prinsip OOP & Enkapsulasi
-Defensive Design: Method mengembalikan satu objek Character tunggal atau nilai null apabila sistem belum memiliki data karakter sama sekali.
-No Information Leakage: Struktur data internal ArrayList<Character> characterList milik CharacterManager tetap terkunci rapat di dalam class (private). Akses luar murni hanya mendapatkan hasil kalkulasi/pencarian objek spesifik tanpa diberi celah untuk memodifikasi atau menambah isi list secara ilegal.
-### Screenshot Output Terminal ap6
-![Screenshot AP6](./Bukti_Ap_6.png)
+### Fitur Analitik Rancangan Sendiri: `findStrongest()`
+
+`findStrongest()` mengembalikan karakter dengan `attackPower` terbesar, atau `null` jika manager kosong. Method ini disertai Javadoc dan rasional untuk menyediakan ringkasan karakter terkuat tanpa memaksa pemanggil melakukan pencarian dan perbandingan manual. Method tidak mengekspos ArrayList internal sehingga struktur koleksi tetap terlindungi oleh encapsulation.
 
 ## Identitas Mahasiswa
 
-Nama: Jeremia Prananta
-NIM: 253303621201
-Link Google Docs ap3 :
-Link Google Docs ap6 :
-Link Google Docs ap10:
-Link Google Docs ap13:
+- Nama lengkap: Jeremia Prananta Ginting
+- NIM: 253303621201
 
+## Bagian D - Reference dan Rancangan
+
+- [Google Docs Bagian D Tp5](https://docs.google.com/document/d/1s2TC42Jz8gNBE-e-C2GlR1dI2ByVYUHg3CgZONLtb44/edit?usp=sharing)
+- [Google Docs Bagian D Tp3](https://docs.google.com/document/d/1W_AvpZpeFZfFnyn94C3Iklg6yW3_5zbWQCIOwuFNOJY/edit?usp=sharing)

@@ -9,6 +9,8 @@ import java.util.Objects;
  */
 public class Character {
 
+    private static int totalCharacterCreated;
+
     // ===== ATRIBUT (private — tidak bisa diakses langsung dari luar class) =====
     private int id;
     private String name;
@@ -21,6 +23,7 @@ public class Character {
     // ===== CONSTRUCTOR 1: untuk membuat karakter BARU =====
     // Dipakai saat user membuat karakter dari form (belum punya id dari database)
     public Character(String name, CharacterType type, int level) {
+        totalCharacterCreated++;
         this.name = name; // "this" merujuk ke atribut milik object ini
         this.type = type;
         this.level = level;
@@ -31,12 +34,17 @@ public class Character {
     // ===== CONSTRUCTOR 2: untuk MEMUAT karakter dari database =====
     // Dipakai saat data sudah ada (id dan statistik sudah final dari DB)
     public Character(int id, String name, CharacterType type, int level, int hitPoints, int attackPower) {
+        totalCharacterCreated++;
         this.id = id;
         this.name = name;
         this.type = type;
         this.level = level;
         this.hitPoints = hitPoints;
         this.attackPower = attackPower;
+    }
+
+    public static int getTotalCharacterCreated() {
+        return totalCharacterCreated;
     }
 
     // ===== HELPER PRIVATE: hanya dipakai internal class ini =====
