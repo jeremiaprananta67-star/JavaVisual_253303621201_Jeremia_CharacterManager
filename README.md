@@ -6,6 +6,9 @@ Screenshot ini mendokumentasikan demo sebelumnya yang menampilkan hasil `isAlive
 
 ![Screenshot output terminal Character Manager](screenshots/Bukti_Tp3.png)
 
+### Analisis Bagian D
+[JavaVisual_253303621201_Tp3_Jeremia Prananta Ginting](https://docs.google.com/document/d/1W_AvpZpeFZfFnyn94C3Iklg6yW3_5zbWQCIOwuFNOJY/edit?usp=sharing).
+
 # Tp5 - Fitur Baru: Pencarian Karakter Terkuat (findStrongest)
 
 1. Rasional / Alasan Fitur
@@ -30,8 +33,7 @@ Screenshot berikut menunjukkan output program, termasuk penghapusan, statistik, 
 `CharacterManager.countByType(CharacterType type)` menghitung jumlah karakter untuk tipe yang diminta dan hanya mengembalikan `int`, bukan `ArrayList` internal. Ini menjaga encapsulation: pemanggil dapat membaca ringkasan tanpa memperoleh akses untuk mengubah koleksi manager. Method memiliki Javadoc, dan `Main` mencetak jumlah karakter `WARRIOR`.
 
 ### Analisis Bagian D
-
-Analisis reference, primitive value, `static`, `equals()`, dan defensive copy tersedia di [Google Docs TP05 — JavaVisual_253303621201_Tp5_Jeremia Prananta Ginting](https://docs.google.com/document/d/1y3qjkZuXPOwjQetv4rzQx8yL6N2YSM8_k1-nL1p8JIY/edit?usp=sharing).
+Analisis reference, primitive value, `static`, `equals()`, dan defensive copy tersedia di [Google Docs TP05 — JavaVisual_253303621201_Tp5_Jeremia Prananta Ginting](https://docs.google.com/document/d/1s2TC42Jz8gNBE-e-C2GlR1dI2ByVYUHg3CgZONLtb44/edit?usp=sharing).
 
 # TP8 — Character Manager GUI dan Statistik Karakter
 1. Aliran Data dan Penerapan MVC
@@ -194,8 +196,6 @@ Analisis Bagian D TP12 tersedia di [JavaVisual_Tp12_253303621201_Jeremia Pranant
 3. **Sukses Menambahkan Karakter Baru (Kartu Muncul & Statistik Ter-update):**
    ![Sukses Tambah Karakter](./Tambah_karakter.png)
 
----
-
 ## 2. Mekanisme Mini-Challenge & Aturan Validasi Baru
 * **Mini-Challenge (Batasan Level `MAGE` Maksimal 60 — Lapisan Model):**
   Aturan bahwa karakter bertipe `MAGE` tidak boleh memiliki level di atas 60 diletakkan sepenuhnya pada konstruktor dan `setLevel()` di kelas `Character`. Ketika kondisi dilanggar, Model melempar `IllegalArgumentException` yang langsung ditangkap oleh blok `try-catch` pada `CharacterFormPanel` untuk ditampilkan di label error tanpa perlu mengubah struktur kode form.
@@ -204,15 +204,13 @@ Analisis Bagian D TP12 tersedia di [JavaVisual_Tp12_253303621201_Jeremia Pranant
 * **Aturan Tambahan 2 — Batas Maksimal Kapasitas Daftar 20 Karakter di Model (`CharacterManager.java`):**
   *Alasan:* Pengelolaan batas ukuran koleksi (`characterList`) merupakan tanggung jawab langsung pengelola data (`CharacterManager`), sehingga pembatasan slot tetap konsisten dari mana pun method `addCharacter()` dipanggil.
 
----
-
 ## 3. Tabel Pengujian Validasi (Bagian B) & Catatan Perbaikan
 
 | No | Input (Nama, Role, Level) | Hasil Diharapkan | Hasil Nyata | Lapisan yang Menangkap | Catatan Perbedaan & Tindakan Perbaikan |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 1 | `""` (kosong), `WARRIOR`, `5` | Ditolak dengan pesan nama wajib diisi, border merah, fokus ke field nama | Muncul `⚠ Nama karakter wajib diisi!`, border merah, fokus kembali ke field nama | **View** (`CharacterFormPanel.validateName`) | Sesuai harapan. Tidak diperlukan perbaikan. |
-| 2 | `"Al"`, `ARCHER`, `10` | Ditolak karena panjang nama kurang dari 3 karakter | Muncul `⚠ Panjang nama harus antara 3 hingga 20 karakter!` | **View** (`CharacterFormPanel.validateName`) | Sesuai harapan. Tidak diperlukan perbaikan. |
-| 3 | `"Srikandi@99"`, `HEALER`, `12` | Ditolak karena mengandung simbol `@` | Muncul `⚠ Format nama hanya boleh berisi huruf, angka, spasi, atau underscore!` | **View** (`CharacterFormPanel.validateName`) | Sesuai harapan. Tidak diperlukan perbaikan. |
+| 2 | `"A"`, `ARCHER`, `10` | Ditolak karena panjang nama kurang dari 2 karakter | Muncul pesan nama minimal 2 karakter | **View** (`CharacterFormPanel.validateName`) | Sesuai dengan batas implementasi saat ini. |
+| 3 | `"Srikandi@99"`, `HEALER`, `12` | Ditolak karena mengandung simbol `@` | Muncul pesan format nama yang diizinkan | **View** (`CharacterFormPanel.validateName`) | Sesuai harapan. Tidak diperlukan perbaikan. |
 | 4 | `"Arjuna"`, `WARRIOR`, `15` | Ditolak karena nama sudah terdaftar (cek *case-insensitive*) | Muncul `⚠ Nama 'Arjuna' sudah digunakan oleh karakter lain!` | **View** (`CharacterFormPanel` + `isNameTaken`) | Awalnya pengecekan memakai `equals()` yang sensitif huruf besar/kecil sehingga `"arjuna"` sempat lolos; diperbaiki dengan `equalsIgnoreCase()`. |
 | 5 | `"Gandalf"`, `MAGE`, `61` | Ditolak oleh Model karena MAGE maksimal level 60 | Muncul `⚠ Role MAGE tidak boleh memiliki level di atas 60!` | **Model** (`Character` Constructor) | Sesuai harapan. Pesan Model otomatis tampil di form tanpa mengubah `CharacterFormPanel`. |
 | 6 | `"Gandalf"`, `MAGE`, `60` | Diterima karena tepat di batas maksimal level MAGE (`60`) | Karakter tampil di daftar kartu, statistik ter-update, form ter-reset | **Lolos Validasi** (View & Model) | Sesuai harapan. Tidak diperlukan perbaikan. |
@@ -220,8 +218,6 @@ Analisis Bagian D TP12 tersedia di [JavaVisual_Tp12_253303621201_Jeremia Pranant
 | 8 | `"  Srikandi  "`, `ARCHER`, `20` | Spasi di awal/akhir dipangkas (`trim()`), karakter diterima | Tersimpan sebagai `"Srikandi"` di daftar dan rata-rata level diperbarui | **Lolos Validasi** (View & Model) | Sesuai harapan. Tidak diperlukan perbaikan. |
 | 9 | `"Ksatria21"`, `WARRIOR`, `50` (saat list berisi 20 karakter) | Ditolak karena kapasitas daftar penuh (maksimal 20) | Muncul `⚠ Kapasitas daftar penuh! Maksimal 20 karakter.` | **Model** (`CharacterManager.addCharacter`) | Sesuai harapan. Tidak diperlukan perbaikan. |
 | 10 | `"Budi"`, `MAGE`, `150` (diketik manual pada `JSpinner`) | Ditolak karena level di luar rentang `1–99` | Muncul `⚠ Level tidak valid! Masukkan angka bulat 1–99.` | **View** (`JSpinner.commitEdit`) | Sebelumnya nilai ketikan manual pada spinner tidak terbaca; diperbaiki dengan memanggil `spnLevel.commitEdit()` sebelum mengambil nilai. |
-
----
 
 ## 4. Analisis Kompromi Arsitektur Sementara (MVC)
 Pada tahap pengembangan ini, penanganan aksi tombol pada `CharacterFormPanel` masih menggunakan `ActionListener` minimal berbasis lambda yang langsung memanggil `manager.addCharacter()` serta callback `Runnable` untuk memicu `refreshList()` di `MainWindow`. Pendekatan ini merupakan kompromi sementara agar integrasi antara form input dan pembaruan tampilan dapat berjalan ringkas tanpa menambah lapisan kelas Controller terpisah. Meskipun secara fungsional efektif, pemanggilan `CharacterManager` secara langsung dari dalam komponen View membuat `CharacterFormPanel` memiliki ketergantungan (*coupling*) terhadap struktur Model. Pada tahap pengembangan berikutnya, logika alur penambahan dan pembaruan daftar ini idealnya dipindahkan ke kelas Controller khusus agar pemisahan tanggung jawab (*Separation of Concerns*) dalam pola MVC benar-benar murni.

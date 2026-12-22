@@ -55,6 +55,10 @@ public class Character {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Nama tidak boleh kosong");
         }
+        String normalized = name.trim().toLowerCase(java.util.Locale.ROOT);
+        if (normalized.equals("admin") || normalized.equals("system") || normalized.equals("gm")) {
+            throw new IllegalArgumentException("Nama \"" + name.trim() + "\" dicadangkan oleh sistem.");
+        }
     }
 
     private static void validateType(CharacterType type) {

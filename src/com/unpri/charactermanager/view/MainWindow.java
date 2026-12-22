@@ -21,7 +21,7 @@ import javax.swing.JScrollPane;
 
 public class MainWindow extends JFrame {
 
-    private static final String APP_VERSION = "v0.5";
+    private static final String APP_VERSION = "v0.6";
 
     private final CharacterManager manager;
     private List<Character> characterList;

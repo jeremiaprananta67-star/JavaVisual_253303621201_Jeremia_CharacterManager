@@ -8,6 +8,7 @@ import java.util.Objects;
  */
 public class CharacterManager {
 
+    public static final int MAX_CHARACTERS = 20;
     private final ArrayList<Character> characterList = new ArrayList<>();
 
     /**
@@ -19,6 +20,10 @@ public class CharacterManager {
      */
     public boolean addCharacter(Character character) {
         Objects.requireNonNull(character, "Karakter tidak boleh null");
+        if (characterList.size() >= MAX_CHARACTERS) {
+            throw new IllegalArgumentException(
+                "Kapasitas daftar penuh! Maksimal " + MAX_CHARACTERS + " karakter.");
+        }
         if (findByName(character.getName()) != null) {
             System.out.println("Gagal: karakter dengan nama '" + character.getName() + "' sudah ada.");
             return false;
@@ -36,8 +41,11 @@ public class CharacterManager {
      * @return karakter yang cocok, atau null jika tidak ditemukan
      */
     public Character findByName(String name) {
+        if (name == null) {
+            return null;
+        }
         for (Character character : characterList) {
-            if (Objects.equals(character.getName(), name)) {
+            if (character.getName().equalsIgnoreCase(name)) {
                 return character;
             }
         }

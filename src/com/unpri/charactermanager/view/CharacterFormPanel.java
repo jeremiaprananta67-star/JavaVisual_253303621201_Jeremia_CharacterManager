@@ -116,27 +116,35 @@ public class CharacterFormPanel extends JPanel {
     }
 
     /** Mengembalikan pesan error pertama, atau null bila nama lolos. Hanya MEMERIKSA, tidak menampilkan. */
-    
     private String validateName(String name) {
-    // 1. kelengkapan
-    if (name.isEmpty()) {
-        return "Nama tidak boleh kosong.";
+        // 1. kelengkapan
+        if (name.isEmpty()) {
+            return "Nama tidak boleh kosong.";
+        }
+
+        // 2. panjang
+        if (name.length() < 2) {
+            return "Nama minimal 2 karakter.";
+        }
+        if (name.length() > 20) {
+            return "Nama maksimal 20 karakter.";
+        }
+
+        // 3. format
+        if (name.matches(".*\\s{2,}.*")) {
+            return "Nama tidak boleh mengandung spasi ganda.";
+        }
+        if (!name.matches("[\\p{L}\\p{N}][\\p{L}\\p{N} .'_-]*")) {
+            return "Nama hanya boleh berisi huruf, angka, spasi, titik, apostrof, atau tanda hubung.";
+        }
+
+        // 4. keunikan
+        if (manager.isNameTaken(name)) {
+            return "Nama \"" + name + "\" sudah digunakan.";
+        }
+
+        return null;
     }
-
-    // 2. panjang
-    // ... kode panjang Anda yang sudah ada ...
-
-    // 3. format
-    // ... aturan format Anda yang sudah ada (misalnya karakter yang diizinkan) ...
-    if (name.matches(".*\\s{2,}.*")) {          // <-- tambahkan di sini
-        return "Nama tidak boleh mengandung spasi ganda.";
-    }
-
-    // 4. keunikan
-    // ... pemeriksaan isNameTaken() Anda yang sudah ada ...
-
-    return null;   // null = valid
-}
 
     private void showError(String text, JComponent source) {
         messageLabel.setText(text);
