@@ -6,6 +6,10 @@ Screenshot ini mendokumentasikan demo sebelumnya yang menampilkan hasil `isAlive
 
 ![Screenshot output terminal Character Manager](screenshots/Bukti_Tp3.png)
 
+### Analisis Bagian D
+[JavaVisual_253303621201_Tp3_Jeremia Prananta Ginting](https://docs.google.com/document/d/1W_AvpZpeFZfFnyn94C3Iklg6yW3_5zbWQCIOwuFNOJY/edit?usp=sharing).
+
+
 # Tp5 - Fitur Baru: Pencarian Karakter Terkuat (findStrongest)
 
 1. Rasional / Alasan Fitur
@@ -15,7 +19,7 @@ Dalam pengembangan sebuah game atau sistem RPG, mengetahui entitas atau karakter
 Defensive Design: Method mengembalikan satu objek Character tunggal atau nilai null apabila sistem belum memiliki data karakter sama sekali.
 No Information Leakage: Struktur data internal ArrayList<Character> characterList milik CharacterManager tetap terkunci rapat di dalam class (private). Akses luar murni hanya mendapatkan hasil kalkulasi/pencarian objek spesifik tanpa diberi celah untuk memodifikasi atau menambah isi list secara ilegal.
 
-## TP5 — Fitur dan Bukti
+## Fitur dan Bukti
 
 TP5 menambahkan pengelolaan koleksi karakter dan analitik:
 
@@ -34,8 +38,7 @@ Screenshot berikut menunjukkan output program, termasuk penghapusan, statistik, 
 `CharacterManager.countByType(CharacterType type)` menghitung jumlah karakter untuk tipe yang diminta dan hanya mengembalikan `int`, bukan `ArrayList` internal. Ini menjaga encapsulation: pemanggil dapat membaca ringkasan tanpa memperoleh akses untuk mengubah koleksi manager. Method memiliki Javadoc, dan `Main` mencetak jumlah karakter `WARRIOR`.
 
 ### Analisis Bagian D
-
-Analisis reference, primitive value, `static`, `equals()`, dan defensive copy tersedia di [Google Docs TP05 — JavaVisual_253303621201_Tp5_Jeremia Prananta Ginting](https://docs.google.com/document/d/1y3qjkZuXPOwjQetv4rzQx8yL6N2YSM8_k1-nL1p8JIY/edit?usp=sharing).
+Analisis reference, primitive value, `static`, `equals()`, dan defensive copy tersedia di [Google Docs TP05 — JavaVisual_253303621201_Tp5_Jeremia Prananta Ginting](https://docs.google.com/document/d/1s2TC42Jz8gNBE-e-C2GlR1dI2ByVYUHg3CgZONLtb44/edit?usp=sharing).
 
 # TP8 — Character Manager GUI dan Statistik Karakter
 1. Aliran Data dan Penerapan MVC
@@ -68,6 +71,8 @@ Berikut MainWindow setelah menampilkan lima karakter secara dinamis beserta stat
 ### Google Docs Bagian D — TP08
 
 Analisis GUI dan MVC tersedia di [JavaVisual_Tp8_253303621201_Jeremia Prananta Ginting](https://docs.google.com/document/d/1jHux_H1N2GJDQ0PjGE_Viuxbh4arjsCe6VSF1TeBf5g/edit?usp=sharing). Dokumen dibagikan dengan akses **Anyone with the link — Viewer**.
+
+
 
 # TP10 — Dokumentasi Pembaruan GUI & Manajemen Tema
 
@@ -108,6 +113,8 @@ Sebelum dan sesudah perubahan dari Tp8 menjadi Tp10
 ## Analisis Bagian D
 Dokumen [JavaVisual_Tp10_253303621201_Jeremia Prananta Ginting](https://docs.google.com/document/d/1522bXuf7yOsX-QCsWwyEu4iOyNAfk8nZphUZzhaPkmo/edit?usp=sharing) memuat analisis lebih dari 500 kata tentang pola JavaBeans, JLabel opaque, ukuran dan layout Swing, pemisahan warna menurut MVC, serta logical font dan `deriveFont
 
+### Struktur Folder Project
+
 # TP12 — Dokumentasi Pembaruan GUI, Manajemen Tema & Pengembangan Antarmuka Grafis Terstruktur (v0.5)
 ## Analisis Pemilihan Layout Antarmuka (v0.5)
 
@@ -140,15 +147,15 @@ Berikut adalah analisis komparatif antara prediksi teoritis tata letak layout da
 | **EAST** (Legenda Role) | Tinggi panel akan memanjang mengikuti tinggi jendela. Lebar panel akan tetap statis mengikuti ukuran komponen terlebar di dalam `BoxLayout`. | Komponen label role tetap berada di tengah (`CENTER_ALIGNMENT`). `Box.createVerticalGlue()` sukses mendorong sisa ruang kosong ke bawah, menjaga susunan tetap rapi. | Sesuai |
 | **SOUTH** (Status Bar) | Tetap mengunci posisi di bagian terbawah jendela. Teks sistem akan merapat ke kiri (`WEST`) dan teks versi `"v0.5"` akan merapat penuh ke sudut kanan (`EAST`). | Panel status bar tetap berada di dasar frame. Teks info dan versi terpisah secara otomatis ke ujung kiri dan kanan berkat sifat pembagian wilayah `BorderLayout`. | Sesuai |
 
-## Screenshot Output Terminal ap16
-1. Ukuran Awal (Default Window Size):
-   ![Ukuran Awal](Ukuran_Perubahan.png)
+### Tiga Screenshot TP12
+1. Ukuran awal:
+   ![Ukuran awal MainWindow v0.5](Ukuran_Awal.png)
 
-2. Jendela Dilebarkan (Maximized / Resized Large):
-   ![Jendela Dilebarkan](Ukuran_Diperbesar.png)
+2. Jendela dilebarkan:
+   ![Jendela MainWindow v0.5 dilebarkan](Ukuran_Diperbesar.png)
 
-3. Jendela Dikecilkan (Minimized / Vertikal Scrollbar Aktif):
-   ![Jendela Dikecilkan](Ukuran_Perubahan.png)
+3. Jendela dikecilkan sampai scrollbar tampak:
+   ![Jendela MainWindow v0.5 dikecilkan](Ukuran_Perubahan.png)
 
 ## Wireframe MainWindow v0.5
 +------------------------------------------------------------------+
@@ -174,13 +181,11 @@ Praktik TP12 menyempurnakan `MainWindow` v0.5 dengan menampilkan pesan status di
 
 Panel statistik baru ditempatkan di bawah baris judul dan menggunakan `GridLayout(2, 2)` untuk menampilkan total karakter, rata-rata level, level tertinggi, dan jumlah variasi role dalam empat sel seragam. `GridLayout` dipilih karena setiap metrik mendapat ruang konsisten sehingga mudah dipindai. `FlowLayout` ditolak untuk panel ini karena ukuran dan pembungkusan komponennya mengikuti teks, sehingga ringkasan tidak tersusun sebagai kisi yang tetap. Daftar pengujian di `Main.java` memuat delapan karakter dengan variasi role dan level agar scrollbar serta statistik dapat diamati.
 
-Screenshot jendela dilebarkan dan jendela dikecilkan hingga scrollbar tampak: **belum tersedia**.
-
 | Ukuran jendela                     | Prediksi                                                                                        | Hasil pengamatan                                                                                                 |
 | ---------------------------------- | ----------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Ukuran awal (`pack()`)             | Status di kiri, `v0.5` di kanan; daftar delapan kartu dapat digulir.                            | Terlihat pada screenshot setelah panel statistik: versi di kanan, status di kiri, dan scrollbar ada.             |
-| Dilebarkan                         | Kedua label bar status tetap di ujung kiri dan kanan; ruang tambahan berada di antara keduanya. | Belum diamati; screenshot ukuran lebar belum tersedia.                                                           |
-| Dikecilkan hingga scrollbar tampak | Scrollbar vertikal terlihat pada daftar; legenda dan bar status tetap di wilayah masing-masing. | Scrollbar tampak pada screenshot yang ada, tetapi perilaku khusus setelah jendela dikecilkan belum diverifikasi. |
+| Ukuran awal (`pack()`)             | Status di kiri, `v0.5` di kanan; seluruh susunan awal muat sesuai ukuran preferensi.            | Sesuai dengan screenshot ukuran awal: wilayah utama, legenda, dan status tampil sebagai struktur yang teratur. |
+| Dilebarkan                         | `CENTER` mengambil ruang tambahan; kedua label bar status tetap di ujung kiri dan kanan.        | Sesuai dengan screenshot diperbesar: header dan legenda tetap pada wilayahnya, sedangkan area tengah melebar. |
+| Dikecilkan hingga scrollbar tampak | Tinggi `CENTER` berkurang, panel kartu dapat digulir vertikal, sedangkan wilayah lain tetap bertahan. | Sesuai dengan screenshot dikecilkan: scrollbar daftar muncul saat tinggi konten melebihi viewport. |
 
 Praktik TP12 menyempurnakan `MainWindow` v0.5 dengan menampilkan pesan status di sisi kiri bar bawah dan label versi di sisi kanan. Keduanya ditempatkan menggunakan `BorderLayout`, sehingga ketika jendela dilebarkan, label tetap berada di ujung masing-masing dan ruang tambahan mengisi bagian tengah. Nilai versi diambil dari satu konstanta `APP_VERSION` yang digunakan bersama oleh judul jendela dan label versi agar keduanya tidak berbeda. Bar status memakai `FONT_MONO` dan `TEXT_MUTED` agar tampil konsisten dengan tema aplikasi.
 
