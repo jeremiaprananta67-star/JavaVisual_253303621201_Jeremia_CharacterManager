@@ -33,4 +33,4 @@ CharacterManager/
 
 ## Bagian D — Analisis Desain & Ekosistem Java
 
-[Buka Google Docs Bagian D](https://docs.google.com/document/d/1W_AvpZpeFZfFnyn94C3Iklg6yW3_5zbWQCIOwuFNOJY/edit?usp=sharing)
+[Buka Google Docs Bagian D] (https://docs.google.com/document/d/1W_AvpZpeFZfFnyn94C3Iklg6yW3_5zbWQCIOwuFNOJY/edit?usp=sharing)
