@@ -40,7 +40,26 @@ public class MainWindow extends JFrame {
             mainPanel.add(createCharacterLabel(c));
         }
 
+        mainPanel.add(createAverageLevelLabel());
         add(mainPanel);                             // pasang panel ke JFrame
+    }
+
+    /** Membuat JLabel statistik rata-rata level dari seluruh karakter. */
+    private JLabel createAverageLevelLabel() {
+        double averageLevel = 0;
+        if (!characterList.isEmpty()) {
+            int totalLevel = 0;
+            for (Character character : characterList) {
+                totalLevel += character.getLevel();
+            }
+            averageLevel = (double) totalLevel / characterList.size();
+        }
+
+        JLabel label = new JLabel("Rata-rata Level: " + String.format("%.2f", averageLevel),
+                                  SwingConstants.CENTER);
+        label.setFont(AppTheme.FONT_BODY_BOLD);
+        label.setForeground(AppTheme.TEXT_MAIN);
+        return label;
     }
 
     /** Membuat judul layar. */

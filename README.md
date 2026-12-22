@@ -35,35 +35,26 @@ Screenshot berikut menunjukkan output program, termasuk penghapusan, statistik, 
 
 ### Analisis Bagian D
 
-Analisis reference, primitive value, `static`, `equals()`, dan defensive copy tersedia di [Google Docs TP05 — JavaVisual_253303621201_Tp5_Jeremia Prananta Ginting](https://docs.google.com/document/d/1y3qjkZuXPOwjQetv4rzQx8yL6N2YSM8_k1-nL1p8JIY/edit?usp=sharing).
+Analisis reference, primitive value, `static`, `equals()`, dan defensive copy tersedia di [Google Docs TP05 — JavaVisual_253303621201_Tp5_Jeremia Prananta Ginting](https://docs.google.com/document/d/1s2TC42Jz8gNBE-e-C2GlR1dI2ByVYUHg3CgZONLtb44/edit?usp=sharing).
 
 ## TP8 — Character Manager GUI dan Statistik Karakter
-1. Aliran Data dan Penerapan MVC
-Aliran data aplikasi dimulai dari Main.java, yang membuat objek Character dan menambahkan data karakter ke CharacterManager. Selanjutnya, Main.java mengambil daftar karakter melalui method getAllCharacters() dan mengirimkannya ke MainWindow untuk ditampilkan dalam antarmuka Java Swing. Dalam konsep MVC, package model bertanggung jawab terhadap data dan logika karakter, sedangkan MainWindow berperan sebagai bagian View yang menampilkan data kepada pengguna. Main.java mengatur proses inisialisasi dan menghubungkan Model dengan View, sementara statistik rata-rata level dihitung berdasarkan daftar karakter yang diterima oleh View.
 
-2. Karakter Baru dan Alasan Pemilihan Tipe/Level
-Dua karakter baru ditambahkan untuk memenuhi kebutuhan minimal lima karakter sekaligus memberikan variasi tipe dan level pada aplikasi. Srikandi — ARCHER, Level 2: Dipilih sebagai karakter pemanah dengan level awal yang relatif rendah untuk menunjukkan variasi statistik pada karakter yang masih berkembang. Bima — WARRIOR, Level 6: Dipilih sebagai karakter petarung dengan level lebih tinggi untuk memberikan perbandingan statistik dengan karakter berlevel rendah serta membantu menguji perhitungan rata-rata level. Penambahan karakter dengan tipe dan level yang berbeda memungkinkan aplikasi menampilkan data yang lebih bervariasi dan menguji apakah statistik rata-rata level dihitung berdasarkan seluruh karakter secara akurat.
+### Screenshot MainWindow
 
-### Sebelum Perubahan
-
-Berikut tampilan sebelum daftar karakter dinamis dan statistik rata-rata ditambahkan:
-
+Sebelum perubahan (tiga karakter, belum ada statistik rata-rata):
 ![MainWindow sebelum perubahan TP8](screenshots/Sebelum_Tp8.png)
 
-### Sesudah Perubahan
+Sesudah perubahan (minimal lima karakter dan statistik rata-rata level):
+![MainWindow TP8 sesudah perubahan](screenshots/Sesudah_Tp8.png)
 
-Berikut MainWindow setelah menampilkan lima karakter secara dinamis beserta statistik rata-rata level:
+### Aliran Data dan Penerapan MVC
 
-![MainWindow TP8 setelah perubahan: lima karakter dan statistik rata-rata level](screenshots/Sesudah_Tp8.png)
+`Main` membuat objek `Character` dan menambahkannya melalui `CharacterManager`, sehingga pengelolaan koleksi berada pada lapisan Model. `Main` kemudian mengambil salinan daftar karakter melalui `getAllCharacters()` dan meneruskannya ke `MainWindow`. `MainWindow` sebagai View melakukan loop untuk membuat JLabel karakter serta menghitung dan menampilkan rata-rata level; `Main` berperan mengoordinasikan Model dan View.
 
-### Aliran Data dan MVC
+### Karakter Baru
 
-`Main` menyiapkan data karakter melalui `CharacterManager`, yang bertindak sebagai bagian Model untuk mengelola koleksi. `Main` lalu mengambil salinan koleksi dengan `getAllCharacters()` dan meneruskannya ke constructor `MainWindow`. `MainWindow` berperan sebagai View: ia mengiterasi data tersebut untuk menampilkan lima karakter dan menghitung rata-rata level. Dengan demikian, pengelolaan data berada di Model, sedangkan penyajian antarmuka berada di View dan `Main` mengoordinasikan keduanya.
-
-### Karakter Tambahan
-
-- **Brisa — HEALER, level 6:** dipilih sebagai karakter pendukung dengan level lebih tinggi agar variasi tipe dan statistik di daftar lebih terlihat.
-- **Raka — WARRIOR, level 2:** dipilih sebagai petarung pemula; levelnya yang rendah memberi kontras dengan karakter level tinggi seperti Brisa.
+- **Brisa — HEALER, level 6:** dipilih sebagai pendukung berlevel tinggi agar variasi tipe dan statistik pada daftar terlihat jelas.
+- **Raka — WARRIOR, level 2:** dipilih sebagai petarung pemula agar ada kontras level yang menantang perhitungan rata-rata.
 
 ### Google Docs Bagian D — TP08
 
