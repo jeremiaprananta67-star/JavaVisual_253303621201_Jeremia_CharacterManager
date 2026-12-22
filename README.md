@@ -19,7 +19,7 @@ Dalam pengembangan sebuah game atau sistem RPG, mengetahui entitas atau karakter
 Defensive Design: Method mengembalikan satu objek Character tunggal atau nilai null apabila sistem belum memiliki data karakter sama sekali.
 No Information Leakage: Struktur data internal ArrayList<Character> characterList milik CharacterManager tetap terkunci rapat di dalam class (private). Akses luar murni hanya mendapatkan hasil kalkulasi/pencarian objek spesifik tanpa diberi celah untuk memodifikasi atau menambah isi list secara ilegal.
 
-## TP5 — Fitur dan Bukti
+### Fitur dan Bukti
 
 TP5 menambahkan pengelolaan koleksi karakter dan analitik:
 
@@ -106,9 +106,9 @@ Warna disimpan di `AppTheme` agar seluruh tampilan memakai palet yang konsisten 
 ## Bagian B
 Sebelum dan sesudah perubahan dari Tp8 menjadi Tp10
 ### Sebelum
-![sebelum Perubahan](screenshots/Sebelum_Perubahan_Tp10.png)
+![sebelum Perubahan](Sebelum_Perubahan_Tp10.png)
 ### Sesudah
-![sesudah Perubahan](screenshots/Sesudah_Perubahan_Tp10.png)
+![sesudah Perubahan](Sesudah_Perubahan_Tp10.png)
 
 ## Analisis Bagian D
 Dokumen [JavaVisual_Tp10_253303621201_Jeremia Prananta Ginting](https://docs.google.com/document/d/1522bXuf7yOsX-QCsWwyEu4iOyNAfk8nZphUZzhaPkmo/edit?usp=sharing) memuat analisis lebih dari 500 kata tentang pola JavaBeans, JLabel opaque, ukuran dan layout Swing, pemisahan warna menurut MVC, serta logical font dan `deriveFont
