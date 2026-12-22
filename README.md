@@ -43,24 +43,24 @@ Analisis reference, primitive value, `static`, `equals()`, dan defensive copy te
 
 ### Screenshot MainWindow
 
-Sebelum perubahan (tiga karakter, belum ada statistik rata-rata):
+Sebelum perubahan (tiga karakter awal):
 ![MainWindow sebelum perubahan TP8](Sebelum_Tp8.png)
 
-Sesudah perubahan (minimal lima karakter dan statistik rata-rata level):
+Sesudah perubahan (minimal lima karakter dan statistik rata-rata level). Pada data saat ini, rata-rata tiga karakter awal adalah 4.00 dan rata-rata lima karakter adalah 4.20:
 ![MainWindow TP8 sesudah perubahan](Sesudah_Tp8.png)
 
 ### Aliran Data dan Penerapan MVC
 
-`Main` membuat objek `Character` dan menambahkannya melalui `CharacterManager`, sehingga pengelolaan koleksi berada pada lapisan Model. `Main` kemudian mengambil salinan daftar karakter melalui `getAllCharacters()` dan meneruskannya ke `MainWindow`. `MainWindow` sebagai View melakukan loop untuk membuat JLabel karakter serta menghitung dan menampilkan rata-rata level; `Main` berperan mengoordinasikan Model dan View.
+Pada aplikasi ini, `Main` membuat objek `Character` dan menambahkannya melalui `CharacterManager`, sehingga penyimpanan serta operasi koleksi menjadi tanggung jawab lapisan Model. `Main` mengambil daftar melalui `getAllCharacters()` sebagai salinan dan meneruskannya ke `MainWindow`, yang berperan sebagai View. `MainWindow` melakukan loop data untuk membangun JLabel dan menghitung statistik rata-rata, sedangkan `Main` berperan mengoordinasikan aliran awal; pada aplikasi yang lebih lengkap, perubahan atau aksi pengguna sebaiknya diteruskan melalui Controller.
 
 ### Karakter Baru
 
-- **Brisa — HEALER, level 6:** dipilih sebagai pendukung berlevel tinggi agar variasi tipe dan statistik pada daftar terlihat jelas.
-- **Raka — WARRIOR, level 2:** dipilih sebagai petarung pemula agar ada kontras level yang menantang perhitungan rata-rata.
+- **Brisa — HEALER, level 8:** dipilih sebagai pendukung berlevel tinggi untuk memperluas variasi tipe dan meningkatkan rata-rata level.
+- **Raka — WARRIOR, level 1:** dipilih sebagai petarung pemula untuk memberi kontras level dan membuktikan statistik dihitung dari seluruh daftar dinamis.
 
 ### Google Docs Bagian D — TP08
 
-Analisis GUI dan MVC tersedia di [JavaVisual_Tp8_253303621201_Jeremia Prananta Ginting](https://docs.google.com/document/d/1jHux_H1N2GJDQ0PjGE_Viuxbh4arjsCe6VSF1TeBf5g/edit?usp=sharing). Dokumen dibagikan dengan akses **Anyone with the link — Viewer**.
+Analisis GUI dan MVC (materi siap tempel ke Google Docs) tersedia di [TP8_Analisis_GUI_MVC.md](TP8_Analisis_GUI_MVC.md). Tautan Google Docs tugas: [TP8 - Analisis GUI dan MVC - Character Manager](https://docs.google.com/document/d/1522bXuf7yOsX-QCsWwyEu4iOyNAfk8nZphUZzhaPkmo/edit?usp=sharing). Dokumen dibagikan dengan akses **Anyone with the link — Viewer**.
 
 
 ### Struktur Folder Project

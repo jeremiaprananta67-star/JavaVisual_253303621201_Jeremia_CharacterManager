@@ -4,6 +4,7 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JLabel;
 import javax.swing.BoxLayout;
+import javax.swing.JScrollPane;
 import java.util.ArrayList;
 import com.unpri.charactermanager.model.Character;
 
@@ -50,6 +51,7 @@ public class MainWindow extends JFrame {
                 : (double) totalLevel / characterList.size();
         mainPanel.add(new JLabel("Rata-rata Level: " + averageLevel));
 
-        add(mainPanel);
+        JScrollPane scrollPane = new JScrollPane(mainPanel);
+        add(scrollPane);
     }
 }
