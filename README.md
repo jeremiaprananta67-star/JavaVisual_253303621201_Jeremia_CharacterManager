@@ -6,6 +6,10 @@ Screenshot ini mendokumentasikan demo sebelumnya yang menampilkan hasil `isAlive
 
 ![Screenshot output terminal Character Manager](screenshots/Bukti_Tp3.png)
 
+### Analisis Bagian D
+[JavaVisual_253303621201_Tp3_Jeremia Prananta Ginting](https://docs.google.com/document/d/1W_AvpZpeFZfFnyn94C3Iklg6yW3_5zbWQCIOwuFNOJY/edit?usp=sharing).
+
+
 # Tp5 - Fitur Baru: Pencarian Karakter Terkuat (findStrongest)
 
 1. Rasional / Alasan Fitur
@@ -34,8 +38,7 @@ Screenshot berikut menunjukkan output program, termasuk penghapusan, statistik, 
 `CharacterManager.countByType(CharacterType type)` menghitung jumlah karakter untuk tipe yang diminta dan hanya mengembalikan `int`, bukan `ArrayList` internal. Ini menjaga encapsulation: pemanggil dapat membaca ringkasan tanpa memperoleh akses untuk mengubah koleksi manager. Method memiliki Javadoc, dan `Main` mencetak jumlah karakter `WARRIOR`.
 
 ### Analisis Bagian D
-
-Analisis reference, primitive value, `static`, `equals()`, dan defensive copy tersedia di [Google Docs TP05 — JavaVisual_253303621201_Tp5_Jeremia Prananta Ginting](https://docs.google.com/document/d/1y3qjkZuXPOwjQetv4rzQx8yL6N2YSM8_k1-nL1p8JIY/edit?usp=sharing).
+Analisis reference, primitive value, `static`, `equals()`, dan defensive copy tersedia di [Google Docs TP05 — JavaVisual_253303621201_Tp5_Jeremia Prananta Ginting](https://docs.google.com/document/d/1s2TC42Jz8gNBE-e-C2GlR1dI2ByVYUHg3CgZONLtb44/edit?usp=sharing).
 
 # TP8 — Character Manager GUI dan Statistik Karakter
 1. Aliran Data dan Penerapan MVC
@@ -68,6 +71,8 @@ Berikut MainWindow setelah menampilkan lima karakter secara dinamis beserta stat
 ### Google Docs Bagian D — TP08
 
 Analisis GUI dan MVC tersedia di [JavaVisual_Tp8_253303621201_Jeremia Prananta Ginting](https://docs.google.com/document/d/1jHux_H1N2GJDQ0PjGE_Viuxbh4arjsCe6VSF1TeBf5g/edit?usp=sharing). Dokumen dibagikan dengan akses **Anyone with the link — Viewer**.
+
+
 
 # TP10 — Dokumentasi Pembaruan GUI & Manajemen Tema
 
@@ -134,4 +139,4 @@ CharacterManager/
 
 Nama: Jeremia Prananta Ginting
 NIM : 253303621201
-Google Docs Bagian D :[JavaVisual_Tp10_253303621201_Jeremia Prananta Ginting](https://docs.google.com/document/d/1522bXuf7yOsX-QCsWwyEu4iOyNAfk8nZphUZzhaPkmo/edit?usp=sharing) memuat analisis lebih dari 500 kata tentang pola JavaBeans, JLabel opaque, ukuran dan layout Swing, pemisahan warna menurut MVC, serta logical font dan `deriveFont
+Google Docs Bagian D :[JavaVisual_Tp10_253303621201_Jeremia Prananta Ginting](https://docs.google.com/document/d/1kFYJ89KQ0jCDAp9I0zqrmLfNLHgSvRVkQErF17qxKcU/edit?usp=sharing) memuat analisis lebih dari 500 kata tentang pola JavaBeans, JLabel opaque, ukuran dan layout Swing, pemisahan warna menurut MVC, serta logical font dan `deriveFont
