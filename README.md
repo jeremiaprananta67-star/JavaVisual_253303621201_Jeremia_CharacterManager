@@ -90,9 +90,9 @@ Untuk meningkatkan kualitas antarmuka dan pengalaman pengguna (UX), berikut adal
 ## Bagian B 
 Sebelum dan Sesudah Cracter  di tambah kan 
 ### Sebelum
-![sebelum menambahkan charcter ke dalam main minimal 6 character](screenshots/Sebelum_Ditambah_Tp10.png)
+![sebelum menambahkan charcter ke dalam main minimal 6 character](Sebelum_Ditambah_Tp10.png)
 ### Sesudah
-![sesudah menambahkan charcter ke dalam main minimal 6 character](screenshots/Sesudah_Ditambah_Tp10.png)
+![sesudah menambahkan charcter ke dalam main minimal 6 character](Sesudah_Ditambah_Tp10.png)
 
 ### Pemisahan Tema
 
@@ -111,7 +111,7 @@ Sebelum dan sesudah perubahan dari Tp8 menjadi Tp10
 ![sesudah Perubahan](Sesudah_Perubahan_Tp10.png)
 
 ## Analisis Bagian D
-Dokumen [JavaVisual_Tp10_253303621201_Jeremia Prananta Ginting](https://docs.google.com/document/d/1522bXuf7yOsX-QCsWwyEu4iOyNAfk8nZphUZzhaPkmo/edit?usp=sharing) memuat analisis lebih dari 500 kata tentang pola JavaBeans, JLabel opaque, ukuran dan layout Swing, pemisahan warna menurut MVC, serta logical font dan `deriveFont
+Dokumen [JavaVisual_Tp10_253303621201_Jeremia Prananta Ginting](https://docs.google.com/document/d/1kFYJ89KQ0jCDAp9I0zqrmLfNLHgSvRVkQErF17qxKcU/edit?usp=sharing) memuat analisis lebih dari 500 kata tentang pola JavaBeans, JLabel opaque, ukuran dan layout Swing, pemisahan warna menurut MVC, serta logical font dan `deriveFont
 
 ### Struktur Folder Project
 CharacterManager/
@@ -126,8 +126,13 @@ CharacterManager/
 │               │   └── CharacterType.java
 │               └── view/
 │                   ├── MainWindow.java
-│                   └── CharacterType.java
+│                   └── AppTheme.java
 │
+├── screenshots/
+│   ├── Bukti_Tp3.png
+│   ├── Bukti_Tp5.png
+│   ├── Sebelum_Tp8.png
+│   └── Sesudah_Tp8.png
 ├── Sebelum_Ditambah_Tp10.png
 ├── Sebelum_Perubahan_Tp10.png
 ├── Sesudah_Ditambah_Tp10.png
