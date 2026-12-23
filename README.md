@@ -64,9 +64,9 @@ Analisis GUI dan MVC (materi siap tempel ke Google Docs) tersedia di [TP8_Analis
 
 
 ### Struktur Folder Project
+```text
 CharacterManager/
-├── screenshots/
-│ 
+├── screenshots/ 
 ├── src/
 │   ├── Main.java
 │   └── com/
@@ -83,6 +83,7 @@ CharacterManager/
 ├── Sebelum_Tp8.png
 ├── Sesudah_Tp8.png
 └── README.md
+```
 
 ## Identitas Mahasiswa
 
