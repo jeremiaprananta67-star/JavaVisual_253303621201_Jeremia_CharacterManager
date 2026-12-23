@@ -114,7 +114,9 @@ Sebelum dan sesudah perubahan dari Tp8 menjadi Tp10
 Dokumen [JavaVisual_Tp10_253303621201_Jeremia Prananta Ginting](https://docs.google.com/document/d/1kFYJ89KQ0jCDAp9I0zqrmLfNLHgSvRVkQErF17qxKcU/edit?usp=sharing) memuat analisis lebih dari 500 kata tentang pola JavaBeans, JLabel opaque, ukuran dan layout Swing, pemisahan warna menurut MVC, serta logical font dan `deriveFont
 
 ### Struktur Folder Project
+```text
 CharacterManager/
+├── screenshots/
 ├── src/
 │   ├── Main.java
 │   └── com/
@@ -128,17 +130,12 @@ CharacterManager/
 │                   ├── MainWindow.java
 │                   └── AppTheme.java
 │
-├── screenshots/
-│   ├── Bukti_Tp3.png
-│   ├── Bukti_Tp5.png
-│   ├── Sebelum_Tp8.png
-│   └── Sesudah_Tp8.png
 ├── Sebelum_Ditambah_Tp10.png
 ├── Sebelum_Perubahan_Tp10.png
 ├── Sesudah_Ditambah_Tp10.png
 ├── Sesudah_Perubahan_Tp10.png
 └── README.md
-
+```
 
 ## Identitas Mahasiswa
 
