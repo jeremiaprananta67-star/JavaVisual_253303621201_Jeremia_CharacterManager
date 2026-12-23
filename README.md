@@ -104,7 +104,7 @@ Sebelum dan sesudah perubahan dari Tp8 menjadi Tp10
 ![sesudah Perubahan](screenshots/Sesudah_Perubahan_Tp10.png)
 
 ## Analisis Bagian D
-Dokumen [JavaVisual_Tp10_253303621201_Jeremia Prananta Ginting](https://docs.google.com/document/d/1522bXuf7yOsX-QCsWwyEu4iOyNAfk8nZphUZzhaPkmo/edit?usp=sharing) memuat analisis lebih dari 500 kata tentang pola JavaBeans, JLabel opaque, ukuran dan layout Swing, pemisahan warna menurut MVC, serta logical font dan `deriveFont
+Dokumen [JavaVisual_Tp10_253303621201_Jeremia Prananta Ginting](https://docs.google.com/document/d/1kFYJ89KQ0jCDAp9I0zqrmLfNLHgSvRVkQErF17qxKcU/edit?usp=sharing) memuat analisis lebih dari 500 kata tentang pola JavaBeans, JLabel opaque, ukuran dan layout Swing, pemisahan warna menurut MVC, serta logical font dan `deriveFont
 
 # TP12 — Dokumentasi Pembaruan GUI, Manajemen Tema & Pengembangan Antarmuka Grafis Terstruktur (v0.5)
 ## Analisis Pemilihan Layout Antarmuka (v0.5)
