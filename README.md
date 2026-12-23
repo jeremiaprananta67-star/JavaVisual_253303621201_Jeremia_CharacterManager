@@ -158,20 +158,21 @@ Berikut adalah analisis komparatif antara prediksi teoritis tata letak layout da
    ![Jendela MainWindow v0.5 dikecilkan](Ukuran_Perubahan.png)
 
 ## Wireframe MainWindow v0.5
+```text
 +------------------------------------------------------------------+
 | JPanel header — BorderLayout.NORTH                               |
 |   JLabel judul                                                   |
-|   JPanel statistik — GridLayout(2, 2)                             |
+|   JPanel statistik — GridLayout(2, 2)                            |
 +-----------------------------------------------+------------------+
 | JScrollPane — BorderLayout.CENTER             | JPanel legenda   |
 |   JPanel kartu karakter                       | BorderLayout.EAST|
-|   GridLayout(0, 1)                             | BoxLayout Y_AXIS|
+|   GridLayout(0, 1)                            | BoxLayout Y_AXIS |
 |                                               |                  |
 +-----------------------------------------------+------------------+
 | JPanel status — BorderLayout.SOUTH                               |
 |   BorderLayout: status kiri, versi kanan                         |
 +------------------------------------------------------------------+
-
+```
 
 Panel utama menggunakan `BorderLayout`: header berada di utara, daftar kartu yang dapat digulir di tengah, legenda role di timur, dan status di selatan. Daftar karakter memakai `GridLayout(0, 1)` agar kartu tersusun satu kolom; legenda memakai `BoxLayout` pada sumbu Y agar chip role tersusun vertikal. Bar status memakai `BorderLayout`, dengan informasi status di kiri dan versi di kanan. Saat jendela dilebarkan, kedua label tetap menempel di sisi masing-masing dan ruang tambahan berada di antara keduanya; konstanta versi yang sama juga dipakai pada judul jendela.
 
@@ -193,9 +194,9 @@ Praktik TP12 menyempurnakan `MainWindow` v0.5 dengan menampilkan pesan status di
 Analisis Bagian D TP12 tersedia di [JavaVisual_Tp12_253303621201_Jeremia Prananta Ginting](https://docs.google.com/document/d/1SfIMGmkid2Spuj5xicZQ5YpW4DVkPNjFD8bjE1vVObg/edit?usp=sharing).
 
 ### Struktur Folder Project
+```text
 CharacterManager/
-├── screenshots/
-│ 
+├── screenshots/ 
 ├── src/
 │   ├── Main.java
 │   └── com/
@@ -213,6 +214,7 @@ CharacterManager/
 ├── Ukuran_Diperbesar.png
 ├── Ukuran_Perubahan.png
 └── README.md
+```
 
 ## Identitas Mahasiswa
 
