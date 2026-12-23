@@ -149,20 +149,21 @@ Berikut adalah analisis komparatif antara prediksi teoritis tata letak layout da
    ![Jendela Dikecilkan](screenshots/Ukuran_Perubahan.png)
 
 ## Wireframe MainWindow v0.5
+```text
 +------------------------------------------------------------------+
 | JPanel header — BorderLayout.NORTH                               |
 |   JLabel judul                                                   |
-|   JPanel statistik — GridLayout(2, 2)                             |
+|   JPanel statistik — GridLayout(2, 2)                            |
 +-----------------------------------------------+------------------+
 | JScrollPane — BorderLayout.CENTER             | JPanel legenda   |
 |   JPanel kartu karakter                       | BorderLayout.EAST|
-|   GridLayout(0, 1)                             | BoxLayout Y_AXIS|
+|   GridLayout(0, 1)                            | BoxLayout Y_AXIS |
 |                                               |                  |
 +-----------------------------------------------+------------------+
 | JPanel status — BorderLayout.SOUTH                               |
 |   BorderLayout: status kiri, versi kanan                         |
 +------------------------------------------------------------------+
-
+```
 
 Panel utama menggunakan `BorderLayout`: header berada di utara, daftar kartu yang dapat digulir di tengah, legenda role di timur, dan status di selatan. Daftar karakter memakai `GridLayout(0, 1)` agar kartu tersusun satu kolom; legenda memakai `BoxLayout` pada sumbu Y agar chip role tersusun vertikal. Bar status memakai `BorderLayout`, dengan informasi status di kiri dan versi di kanan. Saat jendela dilebarkan, kedua label tetap menempel di sisi masing-masing dan ruang tambahan berada di antara keduanya; konstanta versi yang sama juga dipakai pada judul jendela.
 
@@ -223,6 +224,7 @@ Analisis Bagian D TP12 tersedia di [JavaVisual_Tp12_253303621201_Jeremia Pranant
 Pada tahap pengembangan ini, penanganan aksi tombol pada `CharacterFormPanel` masih menggunakan `ActionListener` minimal berbasis lambda yang langsung memanggil `manager.addCharacter()` serta callback `Runnable` untuk memicu `refreshList()` di `MainWindow`. Pendekatan ini merupakan kompromi sementara agar integrasi antara form input dan pembaruan tampilan dapat berjalan ringkas tanpa menambah lapisan kelas Controller terpisah. Meskipun secara fungsional efektif, pemanggilan `CharacterManager` secara langsung dari dalam komponen View membuat `CharacterFormPanel` memiliki ketergantungan (*coupling*) terhadap struktur Model. Pada tahap pengembangan berikutnya, logika alur penambahan dan pembaruan daftar ini idealnya dipindahkan ke kelas Controller khusus agar pemisahan tanggung jawab (*Separation of Concerns*) dalam pola MVC benar-benar murni.
 
 ## Struktur Folder
+```text
 CharacterMaager_/
 ├── screenshots/
 ├── src/
@@ -243,6 +245,7 @@ CharacterMaager_/
 ├── Eror_Nama_kosong.png
 ├── README.md
 └── Tambah_karakter.png
+```
 
 Nama: Jeremia Prananta Ginting
 NIM : 253303621201
