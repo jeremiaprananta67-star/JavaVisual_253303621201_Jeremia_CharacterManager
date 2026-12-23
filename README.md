@@ -1,12 +1,16 @@
-## Tp3 - Character Manager (Java Visual SIH-6406)
+# Tp3 - Character Manager (Java Visual SIH-6406)
 Aplikasi ini adalah sistem manajemen karakter sederhana berbasis teks (Console-based Game Character Manager) yang dibangun menggunakan bahasa pemrograman Java. Proyek ini menerapkan prinsip Pemrograman Berorientasi Objek (OOP), khususnya enkapsulasi (Encapsulation) dengan pembatasan hak akses atribut menggunakan setter, getter, serta fungsi validasi nilai logika. Sistem juga mendukung kalkulasi otomatis status karakter (HP dan Attack) berdasarkan level serta fitur pelacakan kondisi hidup/mati karakter.
 
 ### Screenshot Output Terminal Tp3
 Screenshot ini mendokumentasikan demo sebelumnya yang menampilkan hasil `isAlive()`. `Main.java` sekarang menjalankan demo CRUD v0.2.
 
-![Screenshot output terminal Character Manager](Bukti_Tp3.png)
+![Screenshot output terminal Character Manager](screenshots/Bukti_Tp3.png)
 
-## Tp5 - Fitur Baru: Pencarian Karakter Terkuat (findStrongest)
+### Analisis Bagian D
+[JavaVisual_253303621201_Tp3_Jeremia Prananta Ginting](https://docs.google.com/document/d/1W_AvpZpeFZfFnyn94C3Iklg6yW3_5zbWQCIOwuFNOJY/edit?usp=sharing).
+
+
+# Tp5 - Fitur Baru: Pencarian Karakter Terkuat (findStrongest)
 
 1. Rasional / Alasan Fitur
 Dalam pengembangan sebuah game atau sistem RPG, mengetahui entitas atau karakter mana yang memiliki statistik tertinggi (terkuat) merupakan fitur analisis data yang sangat krusial. Fitur findStrongest() ditambahkan untuk mempermudah sistem dalam menyaring karakter dengan daya serang (attackPower) paling mendominasi tanpa mengharuskan layer aplikasi melakukan pengurutan (sorting) manual di sisi luar.
@@ -15,7 +19,7 @@ Dalam pengembangan sebuah game atau sistem RPG, mengetahui entitas atau karakter
 Defensive Design: Method mengembalikan satu objek Character tunggal atau nilai null apabila sistem belum memiliki data karakter sama sekali.
 No Information Leakage: Struktur data internal ArrayList<Character> characterList milik CharacterManager tetap terkunci rapat di dalam class (private). Akses luar murni hanya mendapatkan hasil kalkulasi/pencarian objek spesifik tanpa diberi celah untuk memodifikasi atau menambah isi list secara ilegal.
 
-## TP5 — Fitur dan Bukti
+### Fitur dan Bukti
 
 TP5 menambahkan pengelolaan koleksi karakter dan analitik:
 
@@ -27,31 +31,28 @@ TP5 menambahkan pengelolaan koleksi karakter dan analitik:
 ### Bukti Output CRUD dan Eksperimen Reference
 
 Screenshot berikut menunjukkan output program, termasuk penghapusan, statistik, dan eksperimen reference:
-![Screenshot output terminal Character Manager](Bukti_Tp5.png)
+![Screenshot output terminal Character Manager](screenshots/Bukti_Tp5.png)
 
 ### Fitur Analitik Bagian C
 
-`CharacterManager.countByType(CharacterType type)` menghitung jumlah karakter untuk tipe yang diminta dan hanya mengembalikan `int`, bukan `ArrayList` internal. Ini menjaga encapsulation: pemanggil dapat membaca ringkasan tanpa memperoleh akses untuk mengubah koleksi manager. Method memiliki Javadoc, dan `Main` mencetak jumlah karakter `WARRIOR`
+`CharacterManager.countByType(CharacterType type)` menghitung jumlah karakter untuk tipe yang diminta dan hanya mengembalikan `int`, bukan `ArrayList` internal. Ini menjaga encapsulation: pemanggil dapat membaca ringkasan tanpa memperoleh akses untuk mengubah koleksi manager. Method memiliki Javadoc, dan `Main` mencetak jumlah karakter `WARRIOR`.
 
 ### Struktur Folder Project
+```text
 CharacterManager/
 ├── src/
 │   ├── Main.java
 │   └── com/
 │       └── unpri/
 │           └── charactermanager/
-│               ├── model/
+│               └── model/
 │                   ├── Character.java
 │                   ├── CharacterManager.java
 │                   └── CharacterType.java
-│
 ├── Bukti_Tp3.png
 ├── Bukti_Tp5.png
 └── README.md
+```
 
-
-## Identitas Mahasiswa
-
-Nama: Jeremia Prananta Ginting
-NIM : 253303621201
-Google Docs TP5: [JavaVisual_Tp5_253303621201_Jeremia Prananta Ginting](https://docs.google.com/document/d/1s2TC42Jz8gNBE-e-C2GlR1dI2ByVYUHg3CgZONLtb44/edit?usp=sharing)
+### Analisis Bagian D
+Analisis reference, primitive value, `static`, `equals()`, dan defensive copy tersedia di [Google Docs TP05 — JavaVisual_253303621201_Tp5_Jeremia Prananta Ginting](https://docs.google.com/document/d/1s2TC42Jz8gNBE-e-C2GlR1dI2ByVYUHg3CgZONLtb44/edit?usp=sharing).
